@@ -1,58 +1,52 @@
-import { DeployButton } from "@/components/deploy-button";
-import { EnvVarWarning } from "@/components/env-var-warning";
-import { AuthButton } from "@/components/auth-button";
-import { Hero } from "@/components/hero";
-import { ThemeSwitcher } from "@/components/theme-switcher";
-import { ConnectSupabaseSteps } from "@/components/tutorial/connect-supabase-steps";
-import { SignUpUserSteps } from "@/components/tutorial/sign-up-user-steps";
-import { hasEnvVars } from "@/lib/utils";
-import Link from "next/link";
-import { Suspense } from "react";
-
-export default function Home() {
+export default function HomePage() {
   return (
-    <main className="min-h-screen flex flex-col items-center">
-      <div className="flex-1 w-full flex flex-col gap-20 items-center">
-        <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-          <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
-            <div className="flex gap-5 items-center font-semibold">
-              <Link href={"/"}>Next.js Supabase Starter</Link>
-              <div className="flex items-center gap-2">
-                <DeployButton />
-              </div>
-            </div>
-            {!hasEnvVars ? (
-              <EnvVarWarning />
-            ) : (
-              <Suspense>
-                <AuthButton />
-              </Suspense>
-            )}
-          </div>
-        </nav>
-        <div className="flex-1 flex flex-col gap-20 max-w-5xl p-5">
-          <Hero />
-          <main className="flex-1 flex flex-col gap-6 px-4">
-            <h2 className="font-medium text-xl mb-4">Next steps</h2>
-            {hasEnvVars ? <SignUpUserSteps /> : <ConnectSupabaseSteps />}
-          </main>
+    <main>
+      {/* Hero Section con Immagine di Sfondo */}
+      <section className="relative h-[80vh] w-full flex items-center justify-center overflow-hidden">
+
+        {/* L'IMMAGINE DI SFONDO */}
+        {/* Sostituisci '/percorso/tua-immagine.jpg' con il link reale quando lo avrai */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-top"
+          style={{
+            backgroundImage: "url('/tuo-sfondo-musica.jpg')", // Qui metterai il tuo href
+          }}
+        >
+          {/* OVERLAY OSCURANTE: 'bg-black/60' rende l'immagine scura al 60% */}
+          <div className="absolute inset-0 bg-black/60"></div>
         </div>
 
-        <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16">
-          <p>
-            Powered by{" "}
-            <a
-              href="https://supabase.com/?utm_source=create-next-app&utm_medium=template&utm_term=nextjs"
-              target="_blank"
-              className="font-bold hover:underline"
-              rel="noreferrer"
-            >
-              Supabase
-            </a>
+        {/* CONTENUTO SOPRA L'IMMAGINE */}
+        <div className="relative z-10 text-center px-4 max-w-4xl">
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 drop-shadow-lg">
+            ¡Bienvenidos a <span className="text-orange-500">KidPamPum</span>!
+          </h1>
+
+          <p className="text-xl md:text-2xl text-gray-200 mb-8 font-light">
+            Donde la música se convierte en un juego y cada nota es una nueva aventura.
           </p>
-          <ThemeSwitcher />
-        </footer>
-      </div>
+
+          <div className="flex flex-wrap justify-center gap-4">
+            <button className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105 shadow-lg">
+              Descubre los cursos
+            </button>
+            <button className="bg-white/10 hover:bg-white/20 text-white border-2 border-white/30 backdrop-blur-sm font-bold py-3 px-8 rounded-full transition-all">
+              Conócenos
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Una sezione bianca sotto per "staccare" */}
+      <section className="py-20 bg-white text-center">
+        <div className="max-w-3xl mx-auto px-4">
+          <h2 className="text-3xl font-bold text-gray-800 mb-4">Música para soñar y crecer</h2>
+          <p className="text-gray-600 leading-relaxed">
+            Aquí es donde Fredy Plata y su equipo guían a los pequeños en un viaje
+            mágico a través de los sonidos, el ritmo y la creatividad.
+          </p>
+        </div>
+      </section>
     </main>
   );
 }
