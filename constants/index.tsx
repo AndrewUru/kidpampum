@@ -4,16 +4,16 @@ export const NAVBAR_ELEMENTS = [
     url: "/"
   },
   {
-    title: "Quiénes somos",
-    url: "/quienes-somos"
-  },
-  {
     title: "Cursos",
     url: "/cursos"
   },
   {
-    title: "Para escuelas",
+    title: "Material didàctico",
     url: "/para-escuelas"
+  },
+  {
+    title: "Acerca del Creadòr",
+    url: "/quienes-somos"
   },
   {
     title: "Contacto",
