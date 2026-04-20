@@ -19,7 +19,7 @@ export default function HomePage() {
         {/* CONTENUTO SOPRA L'IMMAGINE */}
         <div className="relative z-10 text-center px-4 max-w-4xl">
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 drop-shadow-lg">
-            ¡Bienvenidos a <span className="text-orange-500">KidPamPum</span>!
+            ¡Bienvenidos a <span className="text-green-600">KidPamPum</span>!
           </h1>
 
           <p className="text-xl md:text-2xl text-gray-200 mb-8 font-light">
@@ -27,7 +27,7 @@ export default function HomePage() {
           </p>
 
           <div className="flex flex-wrap justify-center gap-4">
-            <button className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105 shadow-lg">
+            <button className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105 shadow-lg">
               Descubre los cursos
             </button>
             <button className="bg-white/10 hover:bg-white/20 text-white border-2 border-white/30 backdrop-blur-sm font-bold py-3 px-8 rounded-full transition-all">

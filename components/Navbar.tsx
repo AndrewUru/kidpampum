@@ -1,36 +1,62 @@
 import Link from 'next/link';
-import {NAVBAR_ELEMENTS} from "@/constants";
+import { NAVBAR_ELEMENTS } from "@/constants";
+import Image from "next/image";
 
 export default function Navbar() {
   return (
-    <header className="w-full bg-white shadow-sm border-b border-gray-100">
-      {/* Parte Superiore: Logo e Nome */}
-      <div className="flex flex-col items-center py-6">
-        <div className="text-3xl font-bold text-orange-500 tracking-tight">
-          KidPamPum
-        </div>
-        <div className="text-sm font-medium text-gray-500 uppercase tracking-widest mt-1">
-          di Fredy Plata
-        </div>
-      </div>
+    <header className="absolute top-0 left-0 w-full z-50 bg-transparent">
+      <div className="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
 
-      {/* Parte Inferiore: Menu di Navigazione */}
-      <nav className="bg-orange-50 border-t border-orange-100">
-        <ul className="flex justify-center items-center gap-8 py-4 font-semibold text-gray-700">
-          {NAVBAR_ELEMENTS.map((i) =>
-            <li
-              key={i.title}>
-              <Link href={i.url} className="hover:text-orange-600 transition-colors">
-                {i.title}
-              </Link>
-            </li>)}
-          <li>
-            <Link href="/portal-lecciones" className="bg-orange-500 text-white px-4 py-2 rounded-full hover:bg-orange-600 transition-all shadow-md">
-              Portal de lecciones
-            </Link>
-          </li>
-        </ul>
-      </nav>
+        {/* LATO SINISTRO: Logo, Nome e Link */}
+        <div className="flex items-center">
+
+          {/* Logo e Scritta */}
+          <Link href="/" className="flex items-center group">
+            {/* Placeholder per il Logo (sostituisci con <Image /> quando lo avrai) */}
+            <div className="w-10 h-10 mr-3 flex items-center justify-center text-white font-bold">
+              <Image src={"/static/logo.png"} alt={"KP"} width={50} height={50} />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-2xl font-bold text-white tracking-tight leading-none">
+                KidPamPum
+              </span>
+              <span className="text-[10px] text-gray-300 uppercase tracking-[0.2em] mt-1 leading-none">
+                di Fredy Plata
+              </span>
+            </div>
+          </Link>
+
+          {/* BARRA VERTICALE */}
+          <div className="h-10 w-[1px] bg-white/30 mx-8 hidden lg:block"></div>
+
+          {/* NAV LINKS (accanto alla barra) */}
+          <nav className="hidden lg:block">
+            <ul className="flex items-center gap-8 font-medium text-white/90">
+              {NAVBAR_ELEMENTS.map((i) => (
+                <li key={i.title}>
+                  <Link
+                    href={i.url}
+                    className="hover:text-green-500 transition-colors text-sm uppercase tracking-wide"
+                  >
+                    {i.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        {/* LATO DESTRO: Bottone Portale */}
+        <div>
+          <Link
+            href="/portal-lecciones"
+            className="bg-green-600 text-white px-6 py-2.5 rounded-full font-bold hover:bg-green-700 transition-all shadow-lg text-sm"
+          >
+            Portal de lecciones
+          </Link>
+        </div>
+
+      </div>
     </header>
   );
 }
