@@ -1,4 +1,4 @@
-export default function HomePage() {
+const Page = () => {
   return (
     <main>
       {/* Hero Section con Immagine di Sfondo */}
@@ -50,3 +50,5 @@ export default function HomePage() {
     </main>
   );
 }
+
+export default Page;
