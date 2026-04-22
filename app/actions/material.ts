@@ -1,0 +1,23 @@
+'use server'
+
+import { supabaseAdmin } from '@/lib/supabase/admin'
+import { revalidatePath } from 'next/cache'
+
+export const addMaterialAction = async (formData: FormData) => {
+  const title = formData.get('title') as string
+  const description = formData.get('description') as string
+  const url = formData.get('url') as string
+
+  try {
+    const { error } = await supabaseAdmin
+      .from('material')
+      .insert([{ title, description, url }])
+
+    if (error) throw new Error(error.message)
+
+    revalidatePath('/admin/material-didactico')
+    return { success: true }
+  } catch (error: any) {
+    return { success: false, error: error.message }
+  }
+}
