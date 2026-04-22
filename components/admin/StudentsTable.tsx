@@ -2,7 +2,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
-export default async function NinosTable() {
+const StudentsTable = async () => {
   const supabase = await createClient();
 
   // Controllo utente
@@ -60,3 +60,5 @@ export default async function NinosTable() {
     </>
   );
 }
+
+export default StudentsTable;

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import AddStudentModal from './AddStudentModal'
 
-export default function StudentManagementHeader() {
+const StudentManagementHeader = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
 
   return (
@@ -29,3 +29,5 @@ export default function StudentManagementHeader() {
     </>
   )
 }
+
+export default StudentManagementHeader;
