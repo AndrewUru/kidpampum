@@ -1,7 +1,7 @@
 // File: components/admin/LessonsTable.tsx
 import { createClient } from '@/lib/supabase/server'
+import LessonActions from '@/components/admin/actions/LessonActions' // Importiamo il nuovo componente
 
-// Mappatura dei colori per la tabella (stessi del modale, ma ottimizzati per i badge)
 const getLevelBadgeStyles = (level: string) => {
   switch (level) {
     case 'Nota Curiosa':
@@ -22,10 +22,11 @@ const getLevelBadgeStyles = (level: string) => {
 const LessonsTable = async () => {
   const supabase = await createClient()
 
-  // Ordiniamo per data di creazione, o puoi aggiungere una logica per ordinare per livello Enum
+  // Filtriamo SOLO le lezioni attive
   const { data: lessons } = await supabase
     .from('lesson')
     .select('*')
+    .eq('is_active', true)
     .order('created_at', { ascending: true })
 
   if (!lessons || lessons.length === 0) {
@@ -55,12 +56,7 @@ const LessonsTable = async () => {
             +{lesson.points} XP
           </td>
           <td className="px-6 py-4 text-center">
-            <button className="text-gray-400 hover:text-blue-600 px-2 font-medium transition-colors">
-              Editar
-            </button>
-            <button className="text-gray-400 hover:text-red-600 px-2 font-medium transition-colors">
-              Borrar
-            </button>
+            <LessonActions id={lesson.id} />
           </td>
         </tr>
       ))}

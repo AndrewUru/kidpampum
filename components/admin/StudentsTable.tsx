@@ -1,8 +1,7 @@
-// File: components/admin/StudentsTable.tsx
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import StudentActions from "./StudentActions"; // <-- Importa il nuovo componente
+import StudentActions from "@/components/admin/actions/StudentActions"; // <-- Importa il nuovo componente
 
 const StudentsTable = async () => {
   const supabase = await createClient();

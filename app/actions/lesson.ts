@@ -29,3 +29,20 @@ export const addLessonAction = async (formData: FormData) => {
     return { success: false, error: error.message }
   }
 }
+
+export const archiveLessonAction = async (lessonId: string) => {
+  try {
+    const { error } = await supabaseAdmin
+      .from('lesson')
+      .update({ is_active: false })
+      .eq('id', lessonId)
+
+    if (error) throw new Error(error.message)
+
+    // Aggiorniamo la tabella delle lezioni
+    revalidatePath('/admin/clases')
+    return { success: true }
+  } catch (error: any) {
+    return { success: false, error: error.message }
+  }
+}
