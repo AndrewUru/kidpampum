@@ -45,3 +45,16 @@ export async function addStudentAction(formData: FormData) {
     return { success: false, error: error.message }
   }
 }
+
+export const deleteStudentAction = async (studentId: string) => {
+  try {
+    await supabaseAdmin.auth.admin.deleteUser(studentId)
+
+    // Aggiorna la pagina per riflettere l'eliminazione
+    revalidatePath('/admin/estudiantes')
+
+    return { success: true }
+  } catch (error: any) {
+    return { success: false, error: error.message }
+  }
+}

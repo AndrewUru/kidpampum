@@ -1,6 +1,8 @@
+// File: components/admin/StudentsTable.tsx
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import StudentActions from "./StudentActions"; // <-- Importa il nuovo componente
 
 const StudentsTable = async () => {
   const supabase = await createClient();
@@ -29,7 +31,7 @@ const StudentsTable = async () => {
     return (
       <tr>
         <td colSpan={3} className="px-6 py-10 text-center text-gray-500 italic">
-          No hay niños registrados todavía.
+          No hay estudiantes registrados todavía.
         </td>
       </tr>
     );
@@ -51,11 +53,12 @@ const StudentsTable = async () => {
             </span>
           </td>
           <td className="px-6 py-4">
-            <div className="flex justify-center gap-3">
-              <button className="text-blue-600 hover:text-blue-800 text-sm font-semibold">Editar</button>
-              <button className="text-orange-600 hover:text-orange-800 text-sm font-semibold">Generar QR</button>
-              <button className="text-red-600 hover:text-red-800 text-sm font-semibold">Eliminar</button>
-            </div>
+            {/* Usiamo il componente raggruppato qui! */}
+            <StudentActions
+              id={student.id}
+              name={student.name}
+              surname={student.surname}
+            />
           </td>
         </tr>
       ))}
