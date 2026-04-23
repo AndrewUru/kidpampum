@@ -2,17 +2,15 @@ import { Suspense } from 'react'
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import ClassDetailHeader from '@/components/admin/ClassDetailHeader'
-import Link from 'next/link'
+import Link from "next/link";
 
-// 1. Component for data fetching (Server Component)
 const ClassData = async ({ paramsPromise }: { paramsPromise: Promise<{ id: string }> }) => {
-  // We resolve the params HERE, inside the boundary!
   const resolvedParams = await paramsPromise
   const classId = resolvedParams.id
 
   const supabase = await createClient()
 
-  // Fetch class details
+  // 1. Fetch class details
   const { data: groupClass } = await supabase
     .from('classroom')
     .select('*')
@@ -23,7 +21,7 @@ const ClassData = async ({ paramsPromise }: { paramsPromise: Promise<{ id: strin
     notFound()
   }
 
-  // Fetch enrolled students
+  // 2. Fetch enrolled students
   const { data: enrolledData } = await supabase
     .from('profiles_classroom')
     .select(`
@@ -39,11 +37,17 @@ const ClassData = async ({ paramsPromise }: { paramsPromise: Promise<{ id: strin
 
   const enrolledStudents = enrolledData?.map(row => row.profiles).flat() || []
 
-  // Fetch all students for the modal
+  // 3. Fetch all students for the enroll modal
   const { data: allStudents } = await supabase
     .from('profiles')
     .select('id, name, surname')
     .eq('role', 'student')
+
+  // 4. NUOVO: Fetch all lessons for the group lesson modal
+  const { data: allLessons } = await supabase
+    .from('lesson')
+    .select('id, title, points')
+    .order('created_at', { ascending: false })
 
   return (
     <>
@@ -51,6 +55,7 @@ const ClassData = async ({ paramsPromise }: { paramsPromise: Promise<{ id: strin
         classId={classId}
         className={groupClass.name}
         availableStudents={allStudents || []}
+        availableLessons={allLessons || []}
       />
 
       <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
@@ -73,7 +78,7 @@ const ClassData = async ({ paramsPromise }: { paramsPromise: Promise<{ id: strin
               <tr key={student.id} className="hover:bg-gray-50 transition-colors">
                 <td className="px-6 py-4">
                   <div className="font-bold text-gray-800 text-lg">
-                    {student.name} {student.surname}
+                    <Link href={`/admin/estudiantes/${student.id}`}>{student.name} {student.surname}</Link>
                   </div>
                 </td>
                 <td className="px-6 py-4 text-right">

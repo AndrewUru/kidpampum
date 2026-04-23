@@ -8,20 +8,33 @@ export const assignLessonAction = async (formData: FormData) => {
   const lessonId = formData.get('lessonId') as string
 
   try {
-    const { error } = await supabaseAdmin
+    // 1. Check if the lesson is already assigned to this student
+    const { data: existingLesson, error: checkError } = await supabaseAdmin
+      .from('lesson_profiles')
+      .select('id')
+      .eq('profile_id', profileId)
+      .eq('lesson_id', lessonId)
+      .maybeSingle() // Use maybeSingle to avoid throwing an error if 0 rows are found
+
+    // 2. If it exists, throw an error to show in the UI
+    if (existingLesson) {
+      throw new Error('Esta lección ya ha sido registrada para este estudiante.')
+    }
+
+    if (checkError) {
+      throw new Error(checkError.message)
+    }
+
+    // 3. If it does not exist, proceed with the insertion
+    const { error: insertError } = await supabaseAdmin
       .from('lesson_profiles')
       .insert([{
         profile_id: profileId,
         lesson_id: lessonId
-        // completed_at is automatically handled by DB if it has a default NOW(),
-        // otherwise we should pass it explicitly. Assuming DB handles it.
       }])
 
-    if (error) {
-      if (error.code === '23505') {
-        throw new Error('Esta lección ya ha sido registrada para este estudiante.')
-      }
-      throw new Error(error.message)
+    if (insertError) {
+      throw new Error(insertError.message)
     }
 
     revalidatePath(`/admin/estudiantes/${profileId}`)
