@@ -1,3 +1,4 @@
+// File: components/admin/AddMaterialModal.tsx
 'use client'
 
 import { useState } from 'react'
@@ -26,7 +27,7 @@ const AddMaterialModal = ({ isOpen, onClose }: AddMaterialModalProps) => {
       if (!result.success) throw new Error(result.error)
       onClose()
     } catch (err: any) {
-      setError(err.message || 'Error al guardar el material-didactico')
+      setError(err.message || 'Error al guardar el material didáctico')
     } finally {
       setLoading(false)
     }
@@ -63,6 +64,32 @@ const AddMaterialModal = ({ isOpen, onClose }: AddMaterialModalProps) => {
             <label className="block text-sm font-semibold text-gray-700 mb-1">Enlace (URL)</label>
             <input name="url" type="url" required placeholder="https://ejemplo.com/archivo.pdf"
                    className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" />
+          </div>
+
+          {/* NUOVI CAMPI CATEGORIA E LIVELLO */}
+          <div className="flex gap-4">
+            <div className="flex-1">
+              <label className="block text-sm font-semibold text-gray-700 mb-1">Categoría</label>
+              <select name="category" className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none bg-white text-black">
+                <option value="">-- Sin categoría --</option>
+                <option value="partitura">Partitura</option>
+                <option value="video">Video</option>
+                <option value="fichas">Fichas</option>
+                <option value="cartas_ideas">Ideas Cartas KidPampum</option>
+              </select>
+            </div>
+
+            <div className="flex-1">
+              <label className="block text-sm font-semibold text-gray-700 mb-1">Nivel</label>
+              <select name="level" className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none bg-white text-black">
+                <option value="">-- Todos --</option>
+                <option value="Nota Curiosa">Nota Curiosa</option>
+                <option value="Ritmo Saltarín">Ritmo Saltarín</option>
+                <option value="Aventurero Musical">Aventurero Musical</option>
+                <option value="Mago del Sonido">Mago del Sonido</option>
+                <option value="Leyenda KidPampum">Leyenda KidPampum</option>
+              </select>
+            </div>
           </div>
 
           <div className="pt-4 flex gap-3">
