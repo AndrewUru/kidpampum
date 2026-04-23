@@ -1,6 +1,7 @@
 // File: components/admin/NinosTable.tsx
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 
 const StudentsTable = async () => {
   const supabase = await createClient();
@@ -40,7 +41,9 @@ const StudentsTable = async () => {
       {students.map((student) => (
         <tr key={student.id} className="hover:bg-gray-50 transition-colors">
           <td className="px-6 py-4">
-            <div className="font-bold text-gray-900">{student.name} {student.surname}</div>
+            <div className="font-bold text-gray-900">
+              <Link href={`/admin/estudiantes/${student.id}`}>{student.name} {student.surname}</Link>
+            </div>
             <div className="text-xs text-gray-400 font-mono">{student.id}</div>
           </td>
           <td className="px-6 py-4">
