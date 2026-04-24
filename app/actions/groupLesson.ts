@@ -8,7 +8,7 @@ export const assignGroupLessonAction = async (formData: FormData) => {
   const lessonId = formData.get('lessonId') as string
 
   try {
-    // 1. Obtener todos los alumnos de la clase
+    // 1. Otteniamo tutti gli alunni della classe
     const { data: enrolled, error: fetchError } = await supabaseAdmin
       .from('profiles_classroom')
       .select('profile_id')
@@ -19,29 +19,13 @@ export const assignGroupLessonAction = async (formData: FormData) => {
       throw new Error('No hay alumnos en esta clase para asignarles la lección.')
     }
 
-    // 2. Obtener los alumnos que YA tienen esta lección para no duplicar
-    const profileIds = enrolled.map(e => e.profile_id)
-    const { data: existingLessons } = await supabaseAdmin
-      .from('lesson_profiles')
-      .select('profile_id')
-      .eq('lesson_id', lessonId)
-      .in('profile_id', profileIds)
-
-    const existingProfileIds = existingLessons?.map(e => e.profile_id) || []
-
-    // 3. Filtrar los que faltan por recibir la lección
-    const studentsToAssign = profileIds.filter(id => !existingProfileIds.includes(id))
-
-    if (studentsToAssign.length === 0) {
-      throw new Error('Todos los alumnos de este grupo ya tienen registrada esta lección.')
-    }
-
-    // 4. Preparar los datos para el insert múltiple
-    const payload = studentsToAssign.map(id => ({
-      profile_id: id,
+    // 2. Prepariamo i dati per l'inserimento multiplo per TUTTI gli alunni (senza filtrare)
+    const payload = enrolled.map(e => ({
+      profile_id: e.profile_id,
       lesson_id: lessonId
     }))
 
+    // 3. Inseriamo la lezione per tutto il gruppo
     const { error: insertError } = await supabaseAdmin
       .from('lesson_profiles')
       .insert(payload)
