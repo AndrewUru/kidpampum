@@ -3,7 +3,13 @@
 import { useState } from 'react'
 import AddLessonModal from './AddLessonModal'
 
-const LessonManagementHeader = () => {
+interface MaterialOption {
+  id: string | number
+  title: string
+  category: string
+}
+
+const LessonManagementHeader = ({ availableMaterials }: { availableMaterials: MaterialOption[] }) => {
   const [isModalOpen, setIsModalOpen] = useState(false)
 
   return (
@@ -20,7 +26,7 @@ const LessonManagementHeader = () => {
           + Añadir Lección
         </button>
       </div>
-      <AddLessonModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      <AddLessonModal availableMaterials={availableMaterials} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </>
   )
 }
