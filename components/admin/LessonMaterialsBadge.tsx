@@ -66,9 +66,16 @@ const LessonMaterialsBadge = ({ materials }: Props) => {
                   {/* Dettagli */}
                   <div className="flex flex-col">
                     <span className="text-sm font-bold text-gray-800 line-clamp-1">{mat.title}</span>
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-                      {mat.category.replace('_', ' ')}
-                    </span>
+                    {/* CONTROLLO AGGIUNTO QUI: Mostriamo la categoria solo se esiste, altrimenti mostriamo 'GENERAL' o nulla */}
+                    {mat.category ? (
+                      <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                          {mat.category.replace('_', ' ')}
+                        </span>
+                    ) : (
+                      <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                          GENERAL
+                        </span>
+                    )}
                   </div>
                 </Link>
               ))}

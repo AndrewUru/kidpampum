@@ -32,7 +32,7 @@ const LessonsTable = async () => {
       )
     `)
     .eq('is_active', true)
-    .order('created_at', { ascending: true })
+    .order('title', { ascending: true })
 
   if (!lessons || lessons.length === 0) {
     return (
