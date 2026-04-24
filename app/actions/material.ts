@@ -39,3 +39,25 @@ export const archiveMaterialAction = async (materialId: string) => {
     return { success: false, error: error.message }
   }
 }
+
+export const editMaterialAction = async (materialId: string, formData: FormData) => {
+  const title = formData.get('title') as string
+  const description = formData.get('description') as string
+  const url = formData.get('url') as string
+  const category = formData.get('category') as string
+  const level = formData.get('level') as string
+
+  try {
+    const { error } = await supabaseAdmin
+      .from('material')
+      .update({ title, description, url, level, category })
+      .eq('id', materialId)
+
+    if (error) throw new Error(error.message)
+
+    revalidatePath('/admin/material-didactico')
+    return { success: true }
+  } catch (error: any) {
+    return { success: false, error: error.message }
+  }
+}

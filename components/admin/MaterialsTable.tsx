@@ -79,7 +79,7 @@ const MaterialsTable = async () => {
             </a>
           </td>
           <td className="px-6 py-4 text-center">
-            <MaterialActions id={material.id} />
+            <MaterialActions material={material} />
           </td>
         </tr>
       ))}
