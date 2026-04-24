@@ -65,3 +65,55 @@ export const archiveLessonAction = async (lessonId: string) => {
     return { success: false, error: error.message }
   }
 }
+
+export const editLessonAction = async (lessonId: string, formData: FormData) => {
+  const title = formData.get('title') as string
+  const description = formData.get('description') as string
+  const points = parseInt(formData.get('points') as string)
+  const level = formData.get('level') as string
+
+  // Recuperiamo tutti gli ID dei materiali selezionati
+  const materialIds = formData.getAll('materials') as string[]
+
+  try {
+    // 1. Aggiorniamo i dati base della lezione
+    const { error: lessonError } = await supabaseAdmin
+      .from('lesson')
+      .update({
+        title,
+        description,
+        points,
+        level,
+      })
+      .eq('id', lessonId)
+
+    if (lessonError) throw new Error(lessonError.message)
+
+    // 2. Cancelliamo i vecchi collegamenti dei materiali per questa lezione
+    const { error: deleteError } = await supabaseAdmin
+      .from('lesson_material')
+      .delete()
+      .eq('lesson_id', lessonId)
+
+    if (deleteError) throw new Error(deleteError.message)
+
+    // 3. Se ci sono nuovi materiali selezionati, li inseriamo
+    if (materialIds.length > 0) {
+      const materialPayload = materialIds.map(matId => ({
+        lesson_id: lessonId,
+        material_id: parseInt(matId) // Convertiamo l'ID in numero
+      }))
+
+      const { error: materialError } = await supabaseAdmin
+        .from('lesson_material')
+        .insert(materialPayload)
+
+      if (materialError) throw new Error(materialError.message)
+    }
+
+    revalidatePath('/admin/clases')
+    return { success: true }
+  } catch (error: any) {
+    return { success: false, error: error.message }
+  }
+}

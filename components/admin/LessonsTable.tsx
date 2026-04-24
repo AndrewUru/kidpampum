@@ -34,6 +34,12 @@ const LessonsTable = async () => {
     .eq('is_active', true)
     .order('title', { ascending: true })
 
+  // 2. NUOVO: Recuperiamo tutti i materiali attivi per il modale di Edit
+  const { data: availableMaterials } = await supabase
+    .from('material')
+    .select('id, title, category')
+    .eq('is_active', true)
+
   if (!lessons || lessons.length === 0) {
     return (
       <tr>
@@ -72,7 +78,10 @@ const LessonsTable = async () => {
               +{lesson.points} puntos
             </td>
             <td className="px-6 py-4 text-center">
-              <LessonActions id={lesson.id} />
+              <LessonActions
+                lesson={lesson}
+                availableMaterials={availableMaterials || []}
+              />
             </td>
           </tr>
         )
