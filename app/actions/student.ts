@@ -58,3 +58,20 @@ export const deleteStudentAction = async (studentId: string) => {
     return { success: false, error: error.message }
   }
 }
+
+export const removeStudentLessonAction = async (lessonProfileId: string, studentId: string) => {
+  try {
+    const { error } = await supabaseAdmin
+      .from('lesson_profiles')
+      .delete()
+      .eq('id', lessonProfileId)
+
+    if (error) throw new Error(error.message)
+
+    // Revalidiamo la pagina dello studente per aggiornare la tabella all'istante
+    revalidatePath(`/admin/estudiantes/${studentId}`)
+    return { success: true }
+  } catch (error: any) {
+    return { success: false, error: error.message }
+  }
+}

@@ -1,4 +1,3 @@
-// File: components/admin/AssignLessonModal.tsx
 'use client'
 
 import { useState } from 'react'
