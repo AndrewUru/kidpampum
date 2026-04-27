@@ -3,6 +3,7 @@
 
 import { useState } from 'react'
 import { addLessonAction } from '@/actions/lesson'
+import {LEVELS} from "@/constants";
 
 interface MaterialOption {
   id: string | number
@@ -28,18 +29,8 @@ const AddLessonModal = ({ isOpen, onClose, availableMaterials }: AddLessonModalP
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [selectedLevel, setSelectedLevel] = useState('Nota Curiosa')
-
-  // NUOVI STATI PER RICERCA E SELEZIONE
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedMaterials, setSelectedMaterials] = useState<Set<string | number>>(new Set())
-
-  const levels = [
-    'Nota Curiosa',
-    'Ritmo Saltarín',
-    'Aventurero Musical',
-    'Mago del Sonido',
-    'Leyenda KidPampum'
-  ]
 
   if (!isOpen) return null
 
@@ -144,7 +135,7 @@ const AddLessonModal = ({ isOpen, onClose, availableMaterials }: AddLessonModalP
                 onChange={(e) => setSelectedLevel(e.target.value)}
                 className={`w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 outline-none appearance-none transition-colors ${levelColors[selectedLevel]}`}
               >
-                {levels.map((lvl) => (
+                {LEVELS.map((lvl) => (
                   <option key={lvl} value={lvl} className="bg-white text-gray-900">
                     {lvl}
                   </option>

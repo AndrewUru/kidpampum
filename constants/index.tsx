@@ -13,3 +13,20 @@ export const STUDENTS_SIDEBAR = [
   { name: "Mis Lecciones", href: "/estudiante/lecciones", icon: BookOpen },
   { name: "Biblioteca", href: "/estudiante/materiales", icon: Library }
 ]
+
+export const LEVELS = [
+  'Nota Curiosa',
+  'Ritmo Saltarín',
+  'Aventurero Musical',
+  'Mago del Sonido',
+  'Leyenda KidPampum'
+]
+
+export const LEVEL_COLORS: Record<string, string> = {
+  'Nota Curiosa': 'bg-green-100 text-green-700 border border-green-200',
+  'Ritmo Saltarín': 'bg-blue-100 text-blue-700 border border-blue-200',
+  'Aventurero Musical': 'bg-purple-100 text-purple-700 border border-purple-200',
+  'Mago del Sonido': 'bg-red-100 text-red-700 border border-red-200',
+  'Leyenda KidPampum': 'bg-gradient-to-r from-yellow-300 via-yellow-400 to-amber-500 text-yellow-950 font-extrabold shadow-sm border-none',
+  'default': 'bg-gray-100 text-gray-600 border border-gray-200'
+};
