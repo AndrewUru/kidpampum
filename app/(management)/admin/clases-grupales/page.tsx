@@ -1,5 +1,5 @@
-import ClassroomHeader from "@/components/admin/ClassroomHeader"
-import ClassroomsTable from "@/components/admin/ClassroomsTable"
+import ClassroomHeader from "@/components/admin/headers/ClassroomHeader"
+import ClassroomsTable from "@/components/admin/tables/ClassroomsTable"
 import { Suspense } from "react"
 
 const GroupClassesPage = () => {

@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
-import ClassDetailHeader from '@/components/admin/ClassDetailHeader'
+import ClassDetailHeader from '@/components/admin/headers/ClassDetailHeader'
 import Link from "next/link";
 
 const ClassData = async ({ paramsPromise }: { paramsPromise: Promise<{ id: string }> }) => {

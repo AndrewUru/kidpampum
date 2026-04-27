@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import AddLessonModal from './AddLessonModal'
+import AddLessonModal from '../modals/AddLessonModal'
 
 interface MaterialOption {
   id: string | number

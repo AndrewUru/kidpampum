@@ -1,5 +1,5 @@
-import MaterialManagementHeader from "@/components/admin/MaterialManagementHeader"
-import MaterialsTable from "@/components/admin/MaterialsTable"
+import MaterialManagementHeader from "@/components/admin/headers/MaterialManagementHeader"
+import MaterialsTable from "@/components/admin/tables/MaterialsTable"
 import { Suspense } from "react"
 
 const Page = () => {

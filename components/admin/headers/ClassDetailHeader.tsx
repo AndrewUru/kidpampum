@@ -2,8 +2,8 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import EnrollStudentModal from './EnrollStudentModal'
-import AssignGroupLessonModal from './AssignGroupLessonModal'
+import EnrollStudentModal from '../modals/EnrollStudentModal'
+import AssignGroupLessonModal from '../modals/AssignGroupLessonModal'
 
 interface Lesson {
   id: string

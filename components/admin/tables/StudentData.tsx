@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
-import StudentProfileHeader from '@/components/admin/StudentProfileHeader'
+import StudentProfileHeader from '@/components/admin/headers/StudentProfileHeader'
 import RemoveStudentLessonButton from "@/components/admin/RemoveStudentLessonButton";
 
 const StudentData = async ({ paramsPromise }: { paramsPromise: Promise<{ id: string }> }) => {

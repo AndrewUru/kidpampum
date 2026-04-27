@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react'
 import { archiveLessonAction } from '@/actions/lesson'
-import EditLessonModal from '@/components/admin/EditLessonModal' // <-- Importiamo il modale
+import EditLessonModal from '@/components/admin/modals/EditLessonModal' // <-- Importiamo il modale
 
 interface LessonActionsProps {
   lesson: any // Passiamo l'intera lezione

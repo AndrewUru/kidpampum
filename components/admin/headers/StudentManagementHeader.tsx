@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import AddStudentModal from './AddStudentModal'
+import AddStudentModal from '../modals/AddStudentModal'
 
 const StudentManagementHeader = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)

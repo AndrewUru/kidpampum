@@ -1,6 +1,6 @@
 // File: app/(management)/admin/clases/page.tsx
-import LessonManagementHeader from "@/components/admin/LessonManagementHeader"
-import LessonsTable from "@/components/admin/LessonsTable"
+import LessonManagementHeader from "@/components/admin/headers/LessonManagementHeader"
+import LessonsTable from "@/components/admin/tables/LessonsTable"
 import { Suspense } from "react"
 import { createClient } from '@/lib/supabase/server'
 

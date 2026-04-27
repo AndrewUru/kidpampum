@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import AssignLessonModal from './AssignLessonModal'
+import AssignLessonModal from '../modals/AssignLessonModal'
 
 interface StudentProfileHeaderProps {
   profileId: string

@@ -1,6 +1,6 @@
 // File: components/admin/MaterialsTable.tsx
 import { createClient } from '@/lib/supabase/server'
-import MaterialActions from './actions/MaterialActions'
+import MaterialActions from '../actions/MaterialActions'
 
 // Mappatura colori per i livelli
 const getLevelBadgeStyles = (level: string) => {

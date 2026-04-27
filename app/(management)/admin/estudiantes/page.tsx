@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import StudentsTable from "@/components/admin/StudentsTable";
-import StudentManagementHeader from "@/components/admin/StudentManagementHeader";
+import StudentsTable from "@/components/admin/tables/StudentsTable";
+import StudentManagementHeader from "@/components/admin/headers/StudentManagementHeader";
 
 export default function Page() {
   return (

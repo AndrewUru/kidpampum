@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import AddClassroomModal from './AddClassroomModal'
+import AddClassroomModal from '../modals/AddClassroomModal'
 
 const GroupClassHeader = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)

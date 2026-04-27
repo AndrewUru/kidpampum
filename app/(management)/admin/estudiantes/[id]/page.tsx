@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import Link from 'next/link'
-import StudentData from "@/components/admin/StudentData";
+import StudentData from "@/components/admin/tables/StudentData";
 
 const StudentDetailPage = (props: { params: Promise<{ id: string }> }) => {
   return (

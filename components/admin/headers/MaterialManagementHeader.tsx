@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import AddMaterialModal from './AddMaterialModal'
+import AddMaterialModal from '../modals/AddMaterialModal'
 
 const MaterialManagementHeader = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)

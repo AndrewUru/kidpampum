@@ -3,7 +3,7 @@
 
 import { useState, useTransition } from 'react'
 import { archiveMaterialAction } from '@/actions/material'
-import EditMaterialModal from '@/components/admin/EditMaterialModal' // <-- Importa il modale
+import EditMaterialModal from '@/components/admin/modals/EditMaterialModal' // <-- Importa il modale
 
 interface MaterialActionsProps {
   material: any // <-- Ora riceviamo l'intero materiale, non solo l'ID
