@@ -2,7 +2,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { removeStudentLessonAction } from '@/app/actions/student'
+import { removeStudentLessonAction } from '@/actions/student'
 import { Trash2, X, Check } from 'lucide-react'
 
 interface RemoveStudentLessonButtonProps {

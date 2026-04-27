@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { archiveLessonAction } from '@/app/actions/lesson'
+import { archiveLessonAction } from '@/actions/lesson'
 import EditLessonModal from '@/components/admin/EditLessonModal' // <-- Importiamo il modale
 
 interface LessonActionsProps {

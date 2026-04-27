@@ -2,7 +2,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { archiveMaterialAction } from '@/app/actions/material'
+import { archiveMaterialAction } from '@/actions/material'
 import EditMaterialModal from '@/components/admin/EditMaterialModal' // <-- Importa il modale
 
 interface MaterialActionsProps {

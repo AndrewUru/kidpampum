@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { deleteStudentAction } from '@/app/actions/student'
+import { deleteStudentAction } from '@/actions/student'
 import QrCodeModal from '../QrCodeModal'
 
 interface StudentActionsProps {

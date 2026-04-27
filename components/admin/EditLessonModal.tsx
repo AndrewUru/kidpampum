@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { editLessonAction } from '@/app/actions/lesson'
+import { editLessonAction } from '@/actions/lesson'
 
 interface MaterialOption {
   id: string | number

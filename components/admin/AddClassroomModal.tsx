@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { addClassroomAction } from '@/app/actions/classroom'
+import { addClassroomAction } from '@/actions/classroom'
 
 interface AddGroupClassModalProps {
   isOpen: boolean

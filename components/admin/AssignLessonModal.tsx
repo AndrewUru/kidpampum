@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { assignLessonAction } from '@/app/actions/studentLesson'
+import { assignLessonAction } from '@/actions/studentLesson'
 
 interface Lesson {
   id: string

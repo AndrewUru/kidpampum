@@ -2,7 +2,7 @@
 'use client'
 
 import { useState } from 'react'
-import { addMaterialAction } from '@/app/actions/material'
+import { addMaterialAction } from '@/actions/material'
 
 interface AddMaterialModalProps {
   isOpen: boolean

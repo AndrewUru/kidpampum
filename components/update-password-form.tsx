@@ -80,7 +80,7 @@ export function UpdatePasswordForm({
           <Lock className="absolute -top-4 -left-4 w-24 h-24 text-orange-100/50 rotate-12" />
 
           <h1 className="text-2xl font-extrabold text-orange-900 relative z-10">
-            ¡Tu contraseña secreta! 🤫
+            ¡Tu contraseña secreta!
           </h1>
           <p className="text-sm text-orange-700 mt-2 font-medium relative z-10">
             Como es tu primera vez aquí, elige una contraseña que solo tú conozcas.

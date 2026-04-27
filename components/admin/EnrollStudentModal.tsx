@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { enrollStudentAction } from '@/app/actions/classEnrollment'
+import { enrollStudentAction } from '@/actions/classEnrollment'
 
 interface Student {
   id: string

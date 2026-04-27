@@ -2,7 +2,7 @@
 'use client'
 
 import { useState } from 'react'
-import { addStudentAction } from '@/app/actions/student'
+import { addStudentAction } from '@/actions/student'
 
 interface AddStudentModalProps {
   isOpen: boolean
