@@ -16,7 +16,7 @@ const QRCodeModal = ({ isOpen, onClose, studentId, studentName, studentSurname }
 
    useEffect(() => {
     if (typeof window !== 'undefined') {
-      setQrUrl(`${window.location.origin}/estudiantes/${studentId}`)
+      setQrUrl(`${window.location.origin}/qr/${studentId}`)
     }
   }, [studentId])
 
