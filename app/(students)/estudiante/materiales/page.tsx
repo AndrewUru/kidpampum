@@ -109,7 +109,7 @@ export default function BibliotecaPage() {
               <option value="partitura">Partituras</option>
               <option value="video">Videos</option>
               <option value="fichas">Fichas</option>
-              <option value="cartas_ideas">Cartas & Ideas</option>
+              <option value="cartas_ideas">Ideas para cartas</option>
             </select>
             <Filter className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
           </div>
