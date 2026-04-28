@@ -1,4 +1,4 @@
-import {BookOpen, Home, Library} from "lucide-react";
+import {BookOpen, Home, Library, User} from "lucide-react";
 
 export const NAVBAR_ELEMENTS = [
   { title: "Inicio", url: "/" },
@@ -11,7 +11,8 @@ export const NAVBAR_ELEMENTS = [
 export const STUDENTS_SIDEBAR = [
   { name: "Inicio", href: "/estudiante/dashboard", icon: Home },
   { name: "Mis Clases", href: "/estudiante/clases", icon: BookOpen },
-  { name: "Biblioteca", href: "/estudiante/materiales", icon: Library }
+  { name: "Biblioteca", href: "/estudiante/materiales", icon: Library },
+  { name: "Perfil", href:"/estudiante/perfil", icon: User },
 ]
 
 export const LEVELS = [
