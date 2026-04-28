@@ -94,7 +94,7 @@ export default function BibliotecaPage() {
             placeholder="Buscar por nombre..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10 h-12 rounded-xl bg-gray-50 border-gray-200 focus:bg-white"
+            className="pl-10 h-12 rounded-xl bg-gray-50 border-gray-200 focus:bg-white text-black"
           />
         </div>
 

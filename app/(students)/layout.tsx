@@ -7,23 +7,17 @@ import {
   SheetTrigger,
   SheetTitle,
 } from "@/components/ui/sheet";
+import {STUDENTS_SIDEBAR} from "@/constants";
 
 const StudentsLayout = ({
                                            children,
                                          }: {
   children: React.ReactNode;
 }) => {
-  const navItems = [
-    { name: "Inicio", href: "/estudiante/dashboard", icon: Home },
-    { name: "Mis Lecciones", href: "/estudiante/lecciones", icon: BookOpen },
-    { name: "Biblioteca", href: "/estudiante/materiales", icon: Library },
-  ];
-
-  // Estraiamo i link in una costante così non duplichiamo il codice tra PC e Telefono
   const NavLinks = () => (
     <>
       <div className="flex-1 space-y-2 py-4">
-        {navItems.map((item) => (
+        {STUDENTS_SIDEBAR.map((item) => (
           <Link
             key={item.name}
             href={item.href}

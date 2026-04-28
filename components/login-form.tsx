@@ -58,7 +58,7 @@ export function LoginForm({
         router.push("/admin");
       } else {
         // Se è uno studente normale che ha già cambiato la password, vai alla dashboard
-        router.push("/dashboard");
+        router.push("/estudiante/dashboard");
       }
 
     } catch (error: unknown) {
