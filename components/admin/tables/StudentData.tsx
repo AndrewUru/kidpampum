@@ -23,7 +23,7 @@ const StudentData = async ({ paramsPromise }: { paramsPromise: Promise<{ id: str
   // Fetch all available active lessons (ricordati di filtrare is_active se l'hai implementato!)
   const { data: allLessons } = await supabase
     .from('lesson')
-    .select('id, title, points')
+    .select('id, title, points, level')
     .eq('is_active', true)
     .order('created_at', { ascending: false })
 

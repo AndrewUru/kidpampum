@@ -46,7 +46,7 @@ const ClassData = async ({ paramsPromise }: { paramsPromise: Promise<{ id: strin
   // 4. NUOVO: Fetch all lessons for the group lesson modal
   const { data: allLessons } = await supabase
     .from('lesson')
-    .select('id, title, points')
+    .select('id, title, points, level')
     .order('created_at', { ascending: false })
 
   return (

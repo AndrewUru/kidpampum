@@ -49,7 +49,7 @@ const QRPage = ({ params }: { params: Promise<{ id: string }> }) => {
         <div className="flex flex-col h-screen items-center justify-center bg-gray-50">
           <Loader2 className="w-12 h-12 animate-spin text-indigo-500 mb-4" />
           <p className="text-indigo-900 font-bold animate-pulse">
-            Sintonizzando la musica...
+            Afinación de la música...
           </p>
         </div>
       }

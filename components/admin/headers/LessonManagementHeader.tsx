@@ -21,7 +21,7 @@ const LessonManagementHeader = ({ availableMaterials }: { availableMaterials: Ma
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="bg-green-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-700 transition-all shadow-md"
+          className="bg-blue-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-700 transition-all shadow-md"
         >
           + Añadir Lección
         </button>
