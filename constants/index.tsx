@@ -31,3 +31,10 @@ export const LEVEL_COLORS: Record<string, string> = {
   'Leyenda KidPampum': 'bg-gradient-to-r from-yellow-300 via-yellow-400 to-amber-500 text-yellow-950 font-extrabold shadow-sm border-none',
   'default': 'bg-gray-100 text-gray-600 border border-gray-200'
 };
+
+export const MATERIAL_CATEGORIES = [
+  { "partitura": "Partitura" },
+  { "fichas": "Fichas" },
+  { "video": "Video" },
+  { "cartas_ideas": "Ideas para cartas" }
+]
