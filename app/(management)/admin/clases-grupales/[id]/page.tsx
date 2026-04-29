@@ -2,26 +2,26 @@ import { Suspense } from 'react'
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import ClassDetailHeader from '@/components/admin/headers/ClassDetailHeader'
-import Link from "next/link";
+import EnrolledStudentsTable from '@/components/admin/tables/EnrolledStudentsTable'
+import { Loader2 } from "lucide-react"
 
-const ClassData = async ({ paramsPromise }: { paramsPromise: Promise<{ id: string }> }) => {
+// 1. DATA FETCHER (Asincrono)
+const ClassDataLoader = async ({ paramsPromise }: { paramsPromise: Promise<{ id: string }> }) => {
   const resolvedParams = await paramsPromise
   const classId = resolvedParams.id
 
   const supabase = await createClient()
 
-  // 1. Fetch class details
+  // Dettagli Classe
   const { data: groupClass } = await supabase
     .from('classroom')
     .select('*')
     .eq('id', classId)
     .single()
 
-  if (!groupClass) {
-    notFound()
-  }
+  if (!groupClass) notFound()
 
-  // 2. Fetch enrolled students
+  // Alunni iscritti (Ora recuperiamo anche l'email per arricchire la tabella!)
   const { data: enrolledData } = await supabase
     .from('profiles_classroom')
     .select(`
@@ -30,87 +30,67 @@ const ClassData = async ({ paramsPromise }: { paramsPromise: Promise<{ id: strin
       profiles!profiles_classroom_profile_id_fkey(
         id,
         name,
-        surname
+        surname,
+        email
       )
     `)
     .eq('classroom_id', classId)
 
-  const enrolledStudents = enrolledData?.map(row => row.profiles).flat() || []
+  // Puliamo i dati estratti da Supabase
+  const enrolledStudents = enrolledData
+    ?.map(row => row.profiles)
+    .filter(Boolean)
+    .flat() || []
 
-  // 3. Fetch all students for the enroll modal
+  // Tutti gli studenti (per il modale di aggiunta)
   const { data: allStudents } = await supabase
     .from('profiles')
     .select('id, name, surname')
     .eq('role', 'student')
 
-  // 4. NUOVO: Fetch all lessons for the group lesson modal
+  // Tutte le lezioni (per il modale lezioni)
   const { data: allLessons } = await supabase
     .from('lesson')
     .select('id, title, points, level')
     .order('created_at', { ascending: false })
+
+  const enrolledStudentIds = new Set(enrolledStudents.map((s: any) => s.id))
+
+  const availableStudents = (allStudents || []).filter(
+    (student) => !enrolledStudentIds.has(student.id)
+  )
 
   return (
     <>
       <ClassDetailHeader
         classId={classId}
         className={groupClass.name}
-        availableStudents={allStudents || []}
+        availableStudents={availableStudents || []}
         availableLessons={allLessons || []}
       />
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-        <table className="w-full text-left">
-          <thead className="bg-gray-50 border-b border-gray-200">
-          <tr>
-            <th className="px-6 py-4 text-sm font-semibold text-gray-600 uppercase">Alumno</th>
-            <th className="px-6 py-4 text-sm font-semibold text-gray-600 uppercase text-right">Acciones</th>
-          </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100">
-          {enrolledStudents.length === 0 ? (
-            <tr>
-              <td colSpan={2} className="px-6 py-10 text-center text-gray-500 italic">
-                El aula está vacía. Añade a los primeros alumnos.
-              </td>
-            </tr>
-          ) : (
-            enrolledStudents.map((student: any) => (
-              <tr key={student.id} className="hover:bg-gray-50 transition-colors">
-                <td className="px-6 py-4">
-                  <div className="font-bold text-gray-800 text-lg">
-                    <Link href={`/admin/estudiantes/${student.id}`}>{student.name} {student.surname}</Link>
-                  </div>
-                </td>
-                <td className="px-6 py-4 text-right">
-                  <button className="text-red-400 hover:text-red-600 px-2 font-medium transition-colors text-sm">
-                    Quitar
-                  </button>
-                </td>
-              </tr>
-            ))
-          )}
-          </tbody>
-        </table>
-      </div>
+      {/* Passiamo i dati al nuovo Client Component */}
+      <EnrolledStudentsTable
+        initialStudents={enrolledStudents as any}
+        classId={classId}
+      />
     </>
   )
 }
 
-// 2. Main Page Component (Synchronous)
-// Notice how it's NO LONGER an async function!
+// 2. PAGINA PRINCIPALE (Sincrona)
 const ClassDetailPage = (props: { params: Promise<{ id: string }> }) => {
   return (
     <div className="min-h-screen bg-gray-50">
       <main className="max-w-7xl mx-auto px-6 py-10">
 
-        {/* We pass the PROMISE directly down. Next.js is happy now! */}
         <Suspense fallback={
-          <div className="animate-pulse space-y-8">
-            <div className="h-10 bg-gray-200 rounded w-1/3"></div>
-            <div className="h-64 bg-gray-200 rounded-2xl w-full"></div>
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-16 flex flex-col items-center justify-center">
+            <Loader2 className="w-10 h-10 text-teal-500 animate-spin mb-4" />
+            <p className="text-gray-500 animate-pulse font-medium text-lg">Cargando el aula...</p>
           </div>
         }>
-          <ClassData paramsPromise={props.params} />
+          <ClassDataLoader paramsPromise={props.params} />
         </Suspense>
 
       </main>
