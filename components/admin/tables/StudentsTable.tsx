@@ -55,7 +55,7 @@ export default function StudentsTable({ initialStudents }: { initialStudents: St
           placeholder="Buscar alumno por nombre o apellido..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm text-sm transition-all"
+          className="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-green-500 shadow-sm text-sm transition-all"
         />
       </div>
 
@@ -84,7 +84,7 @@ export default function StudentsTable({ initialStudents }: { initialStudents: St
                 {/* Colonna 1: Nome, Badge e Email */}
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
-                    <Link href={`/admin/estudiantes/${student.id}`} className="font-bold text-gray-900 hover:text-indigo-600 transition-colors">
+                    <Link href={`/admin/estudiantes/${student.id}`} className="font-bold text-gray-900 hover:text-green-600 transition-colors">
                       {student.name} {student.surname}
                     </Link>
 
