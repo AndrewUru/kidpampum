@@ -35,7 +35,7 @@ const LessonsDataLoader = async () => {
       )
     `)
     .eq('is_active', true)
-    .order('title', { ascending: true })
+    .order('created_at', { ascending: false })
 
   // Recupero tutti i materiali attivi per il modale di Edit
   const { data: availableMaterials } = await supabase
