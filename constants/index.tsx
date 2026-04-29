@@ -9,7 +9,7 @@ export const NAVBAR_ELEMENTS = [
 ]
 
 export const STUDENTS_SIDEBAR = [
-  { name: "Inicio", href: "/estudiante/dashboard", icon: Home },
+  { name: "Inicio", href: "/estudiante", icon: Home },
   { name: "Mis Clases", href: "/estudiante/clases", icon: BookOpen },
   { name: "Biblioteca", href: "/estudiante/materiales", icon: Library },
   { name: "Perfil", href:"/estudiante/perfil", icon: User },

@@ -118,7 +118,7 @@ const MisLeccionesPage = () => {
     <div className="space-y-8 animate-in fade-in duration-500">
 
       <div>
-        <h1 className="text-3xl font-black text-indigo-900">Mis Lecciones 🎹</h1>
+        <h1 className="text-3xl font-black text-indigo-900">Mis Clases 🎹</h1>
         <p className="text-gray-500 mt-2 font-medium">
           Repasa lo que has aprendido con Fredy y consulta tu material.
         </p>
