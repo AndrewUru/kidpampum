@@ -3,19 +3,22 @@
 import { useState, useTransition } from 'react'
 import { deleteStudentAction } from '@/actions/student'
 import QrCodeModal from '../QrCodeModal'
+import EditStudentModal from '../modals/EditStudentModal' // <-- Importalo
 
 interface StudentActionsProps {
   id: string
   name: string
   surname: string
+  // birthDate?: string // Se lo usi, aggiungilo qui
 }
 
 const StudentActions = ({ id, name, surname }: StudentActionsProps) => {
   const [isPending, startTransition] = useTransition()
   const [isConfirming, setIsConfirming] = useState(false)
 
-  // Nuovo stato per il modale del QR
+  // Stati per i modali
   const [isQRModalOpen, setIsQRModalOpen] = useState(false)
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false) // <-- Nuovo stato
 
   const handleDeleteConfirm = () => {
     startTransition(async () => {
@@ -27,25 +30,20 @@ const StudentActions = ({ id, name, surname }: StudentActionsProps) => {
     })
   }
 
-  const handleEdit = () => {
-    console.log(`Editar estudiante: ${id}`)
-  }
-
   return (
     <>
       <div className="flex items-center justify-center gap-3 h-8">
         {!isConfirming ? (
-          // Vista Standard
           <>
             <button
-              onClick={handleEdit}
+              onClick={() => setIsEditModalOpen(true)} // <-- Apri il modale di modifica
               className="text-blue-600 hover:text-blue-800 text-sm font-semibold transition-colors"
             >
               Editar
             </button>
 
             <button
-              onClick={() => setIsQRModalOpen(true)} // <-- Apri il modale
+              onClick={() => setIsQRModalOpen(true)}
               className="text-orange-600 hover:text-orange-800 text-sm font-semibold transition-colors"
             >
               Generar QR
@@ -59,10 +57,8 @@ const StudentActions = ({ id, name, surname }: StudentActionsProps) => {
             </button>
           </>
         ) : (
-          // Vista di Conferma
           <div className="flex items-center gap-2 bg-red-50 px-3 py-1.5 rounded-lg border border-red-100 shadow-sm animate-in fade-in zoom-in-95 duration-200">
             <span className="text-xs text-red-800 font-medium mr-1">¿Seguro?</span>
-
             <button
               onClick={handleDeleteConfirm}
               disabled={isPending}
@@ -70,9 +66,7 @@ const StudentActions = ({ id, name, surname }: StudentActionsProps) => {
             >
               {isPending ? '...' : 'Sí'}
             </button>
-
             <span className="text-red-200">|</span>
-
             <button
               onClick={() => setIsConfirming(false)}
               disabled={isPending}
@@ -90,6 +84,13 @@ const StudentActions = ({ id, name, surname }: StudentActionsProps) => {
         studentId={id}
         studentName={name}
         studentSurname={surname}
+      />
+
+      {/* Renderizziamo il modale di edit */}
+      <EditStudentModal
+        isOpen={isEditModalOpen}
+        onClose={() => setIsEditModalOpen(false)}
+        student={{ id, name, surname }}
       />
     </>
   )

@@ -3,6 +3,7 @@
 
 import { supabaseAdmin } from '@/lib/supabase/admin'
 import { revalidatePath } from 'next/cache'
+import { createClient } from '@/lib/supabase/server'
 
 export async function addStudentAction(formData: FormData) {
   const firstName = formData.get('firstName') as string
@@ -71,6 +72,32 @@ export const removeStudentLessonAction = async (lessonProfileId: string, student
 
     // Revalidiamo la pagina dello studente per aggiornare la tabella all'istante
     revalidatePath(`/admin/estudiantes/${studentId}`)
+    return { success: true }
+  } catch (error: any) {
+    return { success: false, error: error.message }
+  }
+}
+
+export async function editStudentAction(id: string, formData: FormData) {
+  const supabase = await createClient()
+
+  const firstName = formData.get('firstName')
+  const lastName = formData.get('lastName')
+  const birthDate = formData.get('birthDate')
+
+  try {
+    const { error } = await supabase
+      .from('profiles')
+      .update({
+        name: firstName,
+        surname: lastName,
+        birth_date: birthDate
+      })
+      .eq('id', id)
+
+    if (error) throw new Error(error.message)
+
+    revalidatePath('/admin') // Aggiorna la pagina per mostrare i nuovi dati
     return { success: true }
   } catch (error: any) {
     return { success: false, error: error.message }
