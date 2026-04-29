@@ -1,93 +1,125 @@
-// File: components/admin/LessonsTable.tsx
-import { createClient } from '@/lib/supabase/server'
-import LessonActions from '@/components/admin/actions/LessonActions'
-import LessonMaterialsBadge from '@/components/admin/LessonMaterialsBadge' // <-- Importiamo il nuovo componente
+'use client'
 
-const getLevelBadgeStyles = (level: string) => {
-  switch (level) {
-    case 'Nota Curiosa': return 'bg-green-100 text-green-700 border border-green-200'
-    case 'Ritmo Saltarín': return 'bg-blue-100 text-blue-700 border border-blue-200'
-    case 'Aventurero Musical': return 'bg-purple-100 text-purple-700 border border-purple-200'
-    case 'Mago del Sonido': return 'bg-red-100 text-red-700 border border-red-200'
-    case 'Leyenda KidPampum': return 'bg-gradient-to-r from-yellow-300 via-yellow-400 to-amber-500 text-yellow-950 font-extrabold shadow-sm border-none'
-    default: return 'bg-gray-100 text-gray-600 border border-gray-200'
-  }
+import { useState, useMemo } from 'react'
+import LessonActions from '@/components/admin/actions/LessonActions'
+import LessonMaterialsBadge from '@/components/admin/LessonMaterialsBadge'
+import { Search, Filter } from 'lucide-react'
+import { LEVELS, LEVEL_COLORS } from '@/constants' // <- Usa le tue costanti!
+
+interface LessonsTableProps {
+  initialLessons: any[]
+  availableMaterials: any[]
 }
 
-const LessonsTable = async () => {
-  const supabase = await createClient()
+export default function LessonsTable({ initialLessons, availableMaterials }: LessonsTableProps) {
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedLevel, setSelectedLevel] = useState('')
 
-  // AGGIORNAMENTO QUERY: Chiediamo a Supabase di restituirci anche i dettagli del "material" collegato
-  const { data: lessons } = await supabase
-    .from('lesson')
-    .select(`
-      *,
-      lesson_material (
-        material (
-          id,
-          title,
-          category,
-          url
-        )
-      )
-    `)
-    .eq('is_active', true)
-    .order('title', { ascending: true })
+  // Filtriamo in tempo reale per testo E per livello
+  const filteredLessons = useMemo(() => {
+    return initialLessons.filter(lesson => {
+      // 1. Controllo ricerca testo (su titolo o descrizione)
+      const matchesSearch =
+        lesson.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (lesson.description?.toLowerCase() || '').includes(searchTerm.toLowerCase());
 
-  // 2. NUOVO: Recuperiamo tutti i materiali attivi per il modale di Edit
-  const { data: availableMaterials } = await supabase
-    .from('material')
-    .select('id, title, category')
-    .eq('is_active', true)
+      // 2. Controllo livello
+      const matchesLevel = selectedLevel === '' || lesson.level === selectedLevel;
 
-  if (!lessons || lessons.length === 0) {
-    return (
-      <tr>
-        <td colSpan={5} className="px-6 py-10 text-center text-gray-500 italic">
-          No se encontraron lecciones. ¡Empieza añadiendo una!
-        </td>
-      </tr>
-    )
-  }
+      return matchesSearch && matchesLevel;
+    })
+  }, [searchTerm, selectedLevel, initialLessons]);
 
   return (
-    <>
-      {lessons.map((lesson) => {
-        // Estraiamo i materiali "puliti" dall'array di giunzione di Supabase
-        // Supabase ci restituisce un array di { material: { id, title, category } }
-        const materialsList = lesson.lesson_material
-          ?.map((lm: any) => lm.material) // Estraiamo l'oggetto material interno
-          .filter(Boolean) || []          // Filtriamo via eventuali null/undefined
+    <div className="space-y-6 mt-6">
 
-        return (
-          <tr key={lesson.id} className="hover:bg-gray-50 transition-colors">
-            <td className="px-6 py-4">
-              <div className="font-bold text-gray-800">{lesson.title}</div>
-              <div className="text-xs text-gray-500 line-clamp-1">{lesson.description}</div>
-            </td>
-            <td className="px-6 py-4">
-              <span className={`px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide ${getLevelBadgeStyles(lesson.level)}`}>
-                {lesson.level}
-              </span>
-            </td>
-            <td className="px-6 py-4">
-              {/* QUI USIAMO IL NUOVO COMPONENTE PASSANDOGLI L'ARRAY DI MATERIALI */}
-              <LessonMaterialsBadge materials={materialsList} />
-            </td>
-            <td className="px-6 py-4 font-mono font-bold text-blue-600">
-              +{lesson.points} puntos
-            </td>
-            <td className="px-6 py-4 text-center">
-              <LessonActions
-                lesson={lesson}
-                availableMaterials={availableMaterials || []}
-              />
-            </td>
+      {/* Barra di Ricerca e Filtro Livello */}
+      <div className="flex flex-col sm:flex-row gap-4">
+        {/* Input Ricerca */}
+        <div className="relative flex-1 max-w-md">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <input
+            type="text"
+            placeholder="Buscar por título o descripción..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full pl-10 pr-4 py-2.5 bg-white text-gray-900 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm text-sm transition-all"
+          />
+        </div>
+
+        {/* Dropdown Livello */}
+        <div className="relative w-full sm:w-64">
+          <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+          <select
+            value={selectedLevel}
+            onChange={(e) => setSelectedLevel(e.target.value)}
+            className="w-full pl-10 pr-4 py-2.5 bg-white text-gray-900 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm text-sm transition-all appearance-none cursor-pointer"
+          >
+            <option value="">Todos los niveles</option>
+            {LEVELS.map((level) => (
+              <option key={level} value={level}>{level}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* Tabella Dati */}
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+        <table className="w-full text-left">
+          <thead className="bg-gray-50 border-b border-gray-200">
+          <tr>
+            <th className="px-6 py-4 text-sm font-semibold text-gray-600 uppercase">Lección</th>
+            <th className="px-6 py-4 text-sm font-semibold text-gray-600 uppercase">Nivel</th>
+            <th className="px-6 py-4 text-sm font-semibold text-gray-600 uppercase">Materiales</th>
+            <th className="px-6 py-4 text-sm font-semibold text-gray-600 uppercase">Recompensa</th>
+            <th className="px-6 py-4 text-sm font-semibold text-gray-600 uppercase text-center">Acciones</th>
           </tr>
-        )
-      })}
-    </>
+          </thead>
+          <tbody className="divide-y divide-gray-100">
+          {filteredLessons.length === 0 ? (
+            <tr>
+              <td colSpan={5} className="px-6 py-10 text-center text-gray-500 italic">
+                {searchTerm || selectedLevel
+                  ? "No se encontraron lecciones con estos filtros."
+                  : "No se encontraron lecciones. ¡Empieza añadiendo una!"}
+              </td>
+            </tr>
+          ) : (
+            filteredLessons.map((lesson) => {
+              const materialsList = lesson.lesson_material
+                ?.map((lm: any) => lm.material)
+                .filter(Boolean) || []
+
+              return (
+                <tr key={lesson.id} className="hover:bg-gray-50 transition-colors">
+                  <td className="px-6 py-4">
+                    <div className="font-bold text-gray-800">{lesson.title}</div>
+                    <div className="text-xs text-gray-500 line-clamp-1 mt-1">{lesson.description}</div>
+                  </td>
+                  <td className="px-6 py-4">
+                      <span className={`px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide ${LEVEL_COLORS[lesson.level] || LEVEL_COLORS['default']}`}>
+                        {lesson.level}
+                      </span>
+                  </td>
+                  <td className="px-6 py-4">
+                    <LessonMaterialsBadge materials={materialsList} />
+                  </td>
+                  <td className="px-6 py-4 font-mono font-bold text-blue-600">
+                    +{lesson.points} pts
+                  </td>
+                  <td className="px-6 py-4 text-center">
+                    <LessonActions
+                      lesson={lesson}
+                      availableMaterials={availableMaterials}
+                    />
+                  </td>
+                </tr>
+              )
+            })
+          )}
+          </tbody>
+        </table>
+      </div>
+    </div>
   )
 }
-
-export default LessonsTable

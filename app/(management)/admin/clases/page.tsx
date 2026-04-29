@@ -1,11 +1,10 @@
-// File: app/(management)/admin/clases/page.tsx
 import LessonManagementHeader from "@/components/admin/headers/LessonManagementHeader"
 import LessonsTable from "@/components/admin/tables/LessonsTable"
 import { Suspense } from "react"
 import { createClient } from '@/lib/supabase/server'
+import { Loader2 } from "lucide-react"
 
-// 1. QUESTO È IL COMPONENTE CHE FA IL FETCH DEI MATERIALI
-// Essendo asincrono e usando createClient, deve stare qui fuori.
+// 1. DATA FETCHER MATERIALI (Header)
 const HeaderWithMaterialsFetcher = async () => {
   const supabase = await createClient()
   const { data: materials } = await supabase
@@ -17,16 +16,42 @@ const HeaderWithMaterialsFetcher = async () => {
   return <LessonManagementHeader availableMaterials={materials || []} />
 }
 
-// 2. LA PAGINA PRINCIPALE
-// Non è "async", non ha nessun "createClient" o "await" al suo interno.
-// Delega tutto il lavoro sporco ai componenti wrappati in <Suspense>.
+// 2. DATA FETCHER LEZIONI (Tabella)
+const LessonsDataLoader = async () => {
+  const supabase = await createClient()
+
+  // Recupero lezioni con i materiali associati
+  const { data: lessons } = await supabase
+    .from('lesson')
+    .select(`
+      *,
+      lesson_material (
+        material (
+          id,
+          title,
+          category,
+          url
+        )
+      )
+    `)
+    .eq('is_active', true)
+    .order('title', { ascending: true })
+
+  // Recupero tutti i materiali attivi per il modale di Edit
+  const { data: availableMaterials } = await supabase
+    .from('material')
+    .select('id, title, category')
+    .eq('is_active', true)
+
+  return <LessonsTable initialLessons={lessons || []} availableMaterials={availableMaterials || []} />
+}
+
+// 3. PAGINA PRINCIPALE (Sincrona)
 const ClasesPage = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <main className="max-w-7xl mx-auto px-6 py-10">
 
-        {/* L'header è avvolto nel Suspense: la pagina si carica istantaneamente,
-            l'header appare non appena i materiali sono pronti */}
         <Suspense fallback={
           <div className="flex justify-between items-center mb-8 animate-pulse">
             <div>
@@ -39,33 +64,16 @@ const ClasesPage = () => {
           <HeaderWithMaterialsFetcher />
         </Suspense>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mt-6">
-          <table className="w-full text-left">
-            <thead className="bg-gray-50 border-b border-gray-200">
-            <tr>
-              <th className="px-6 py-4 text-sm font-semibold text-gray-600 uppercase">Lección</th>
-              <th className="px-6 py-4 text-sm font-semibold text-gray-600 uppercase">Nivel</th>
-              <th className="px-6 py-4 text-sm font-semibold text-gray-600 uppercase">Materiales</th>
-              <th className="px-6 py-4 text-sm font-semibold text-gray-600 uppercase">Recompensa</th>
-              <th className="px-6 py-4 text-sm font-semibold text-gray-600 uppercase text-center">Acciones</th>
-            </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
+        {/* Suspense per la tabella: mostra un bel loader rotante mentre Supabase risponde */}
+        <Suspense fallback={
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-16 flex flex-col items-center justify-center mt-6">
+            <Loader2 className="w-10 h-10 text-indigo-500 animate-spin mb-4" />
+            <p className="text-gray-500 animate-pulse font-medium text-lg">Cargando lecciones...</p>
+          </div>
+        }>
+          <LessonsDataLoader />
+        </Suspense>
 
-            {/* Anche la tabella è al sicuro nel suo Suspense */}
-            <Suspense fallback={
-              <tr>
-                <td colSpan={5} className="px-6 py-10 text-center text-gray-400 animate-pulse">
-                  Cargando lecciones...
-                </td>
-              </tr>
-            }>
-              <LessonsTable />
-            </Suspense>
-
-            </tbody>
-          </table>
-        </div>
       </main>
     </div>
   )
