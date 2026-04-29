@@ -4,7 +4,7 @@ export const NAVBAR_ELEMENTS = [
   { title: "Inicio", url: "/" },
   { title: "Cursos", url: "/cursos" },
   { title: "Material didàctico", url: "/para-escuelas" },
-  { title: "Acerca del Creadòr", url: "/acerca-del-creadòr" },
+  { title: "Acerca del Creadòr", url: "/acerca-del-creador" },
   { title: "Contacto", url: "/contacto" }
 ]
 
