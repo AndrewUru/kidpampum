@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { Loader2 } from "lucide-react";
 
 // 1. Il componente logico (Asincrono)
-// Nota: Qui estraiamo correttamente l'ID dall'oggetto risolto
 const DispatcherLogic = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params; // <--- CORRETTO: Estraiamo la stringa id
   const supabase = await createClient();

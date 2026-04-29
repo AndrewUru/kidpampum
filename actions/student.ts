@@ -32,6 +32,7 @@ export async function addStudentAction(formData: FormData) {
           name: firstName,
           surname: lastName,
           birth_date: birthDate,
+          email: email,
           role: 'student',
         },
       ])
