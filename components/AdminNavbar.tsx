@@ -1,14 +1,8 @@
 import Link from 'next/link';
 import Image from "next/image";
+import { ADMIN_LINKS } from "@/constants";
 
 export default function AdminNavbar() {
-  // Array locale per le sezioni del gestionale
-  const ADMIN_LINKS = [
-    { title: 'Estudiantes', url: '/admin/estudiantes' },
-    { title: 'Clases', url: '/admin/clases' },
-    { title: 'Clases grupales', url: '/admin/clases-grupales' },
-    { title: 'Material didáctico', url: '/admin/material-didactico' },
-  ];
 
   return (
     <header className="w-full bg-white shadow-sm border-b border-gray-200">
@@ -55,12 +49,12 @@ export default function AdminNavbar() {
         {/* LATO DESTRO: Bottone Logout / Esci */}
         <div>
           {/* Qui in futuro collegheremo la funzione di sign-out di Supabase */}
-          <Link
-            href="/"
+          <form
+            action="/auth/signout" method="post"
             className="bg-gray-100 text-gray-700 border border-gray-300 px-5 py-2 rounded-full font-bold hover:bg-gray-200 transition-all text-sm shadow-sm"
           >
-            Salir al sitio
-          </Link>
+            <button>Salir al sitio</button>
+          </form>
         </div>
 
       </div>

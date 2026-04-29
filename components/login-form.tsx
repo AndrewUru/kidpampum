@@ -45,7 +45,7 @@ export function LoginForm({
       if (profileError) {
         console.error("Error fetching profile:", profileError);
         // Fallback di sicurezza: se non trova il profilo, mandalo a una rotta protetta generica
-        router.replace("/protected");
+        router.replace("/");
         return;
       }
 
@@ -58,7 +58,7 @@ export function LoginForm({
         router.push("/admin");
       } else {
         // Se è uno studente normale che ha già cambiato la password, vai alla dashboard
-        router.push("/estudiante/dashboard");
+        router.push("/estudiante");
       }
 
     } catch (error: unknown) {

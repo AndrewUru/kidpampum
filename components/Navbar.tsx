@@ -49,7 +49,7 @@ export default function Navbar() {
         {/* LATO DESTRO: Bottone Portale */}
         <div>
           <Link
-            href="/portal-lecciones"
+            href="/auth/login"
             className="bg-green-600 text-white px-6 py-2.5 rounded-full font-bold hover:bg-green-700 transition-all shadow-lg text-sm"
           >
             Portal de lecciones

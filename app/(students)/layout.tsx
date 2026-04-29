@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Home, BookOpen, Library, LogOut, Menu, Music } from "lucide-react";
+import { LogOut, Menu, Music } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -8,6 +8,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import {STUDENTS_SIDEBAR} from "@/constants";
+import Image from "next/image";
 
 const StudentsLayout = ({
                                            children,
@@ -45,7 +46,7 @@ const StudentsLayout = ({
       {/* 1. SIDEBAR PER DESKTOP (Nascosta su mobile, visibile da md in su) */}
       <aside className="hidden md:flex flex-col w-64 bg-white border-r border-gray-200">
         <div className="p-6 border-b border-gray-100 flex items-center gap-2">
-          <Music className="text-indigo-600 w-6 h-6" />
+          <Image src="/static/logo.png" alt="Logo" width={25} height={25} />
           <h2 className="text-2xl font-black text-indigo-600">KidPampum</h2>
         </div>
         <nav className="flex flex-col flex-1 p-4">
@@ -59,7 +60,7 @@ const StudentsLayout = ({
         {/* Header per Mobile con il bottone "Hamburger" */}
         <header className="md:hidden flex items-center justify-between bg-white border-b border-gray-200 p-4 shrink-0">
           <div className="flex items-center gap-2">
-            <Music className="text-indigo-600 w-5 h-5" />
+            <Image src="/static/logo.png" alt="Logo" width={25} height={25} />
             <h2 className="text-xl font-black text-indigo-600">KidPampum</h2>
           </div>
 

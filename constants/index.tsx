@@ -8,6 +8,13 @@ export const NAVBAR_ELEMENTS = [
   { title: "Contacto", url: "/contacto" }
 ]
 
+export const ADMIN_LINKS = [
+  { title: 'Estudiantes', url: '/admin/estudiantes' },
+  { title: 'Clases', url: '/admin/clases' },
+  { title: 'Clases grupales', url: '/admin/clases-grupales' },
+  { title: 'Material didáctico', url: '/admin/material-didactico' },
+];
+
 export const STUDENTS_SIDEBAR = [
   { name: "Inicio", href: "/estudiante", icon: Home },
   { name: "Mis Clases", href: "/estudiante/clases", icon: BookOpen },
