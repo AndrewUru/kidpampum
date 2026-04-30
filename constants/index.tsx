@@ -2,10 +2,23 @@ import {BookOpen, Home, Library, User} from "lucide-react";
 
 export const NAVBAR_ELEMENTS = [
   { title: "Inicio", url: "/" },
-  { title: "Cursos", url: "/cursos" },
-  { title: "Material didàctico", url: "/para-escuelas" },
-  { title: "Acerca del Creadòr", url: "/acerca-del-creador" },
-  { title: "Contacto", url: "/contacto" }
+  { title: "Cursos", url: "/cursos",
+    subItems: [
+      { title: "Iniciaciòn musical", url: "/cursos/iniciacion-musical" },
+      { title: "Clases de Instrumento", url: "/cursos/clases-de-instrumento" },
+      { title: "Todas las edades", url: "/cursos/todas-las-edades" },
+      { title: "Clases Grupales", url: "/cursos/clases-grupales" },
+      { title: "Experiencias familiares", url: "/cursos/experiencias-familiares" },
+      { title: "Propuesta para colegios", url: "/cursos/para-colegios" },
+    ]
+  },
+  { title: "Metodologìa", url: "/metodologia" ,
+    subItems: [
+      { title: "Juegos de mesa", url: "/cursos/juegos-de-mesa" },
+    ]
+  },
+  { title: "Material didàctico", url: "/material-didactico" },
+  { title: "Acerca del Creadòr", url: "/acerca-del-creador" }
 ]
 
 export const ADMIN_LINKS = [

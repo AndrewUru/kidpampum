@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 
 export default function FadeIn({
                                  children,
@@ -13,17 +14,27 @@ export default function FadeIn({
 }) {
   const [isVisible, setIsVisible] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
+  const pathname = usePathname()
 
   useEffect(() => {
+    // RESET: Ogni volta che montiamo o torniamo indietro,
+    // partiamo da false per forzare la nuova animazione
+    setIsVisible(false)
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.unobserve(entry.target) // Smette di osservare una volta apparso
+          // Usiamo un piccolo timeout per assicurarci che il browser
+          // abbia renderizzato il componente prima di animarlo
+          setTimeout(() => {
+            setIsVisible(true)
+          }, 50)
+          observer.unobserve(entry.target)
         }
       },
       {
-        threshold: 0.1, // Scatta quando il 10% dell'elemento è visibile
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px' // Fa scattare l'animazione leggermente prima
       }
     )
 
@@ -31,18 +42,32 @@ export default function FadeIn({
       observer.observe(ref.current)
     }
 
-    return () => observer.disconnect()
-  }, [])
+    return () => {
+      if (ref.current) observer.disconnect()
+    }
+  }, [pathname]) // Si riattiva se cambia il percorso
 
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-1000 ease-out transform ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'
-      } ${className}`}
+      // LA CHIAVE MAGICA: Forza React a ricreare il componente da zero
+      // risolvendo il bug della freccetta "indietro" del browser
+      key={pathname + delay}
+      style={{
+        transitionDelay: `${delay}ms`,
+      }}
+      className={cn(
+        "transition-all duration-1000 ease-out transform",
+        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8",
+        className
+      )}
     >
       {children}
     </div>
   )
+}
+
+// Utility per gestire le classi se non l'hai già importata
+function cn(...classes: string[]) {
+  return classes.filter(Boolean).join(" ")
 }
