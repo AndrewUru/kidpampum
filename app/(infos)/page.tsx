@@ -75,7 +75,7 @@ export default function InicioPage() {
                 Ver los cursos
               </Link>
               <Link
-                href="/biografia"
+                href="/acerca-del-creador"
                 className="w-full sm:w-auto px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-black transition-colors text-center"
               >
                 Conócenos mejor
