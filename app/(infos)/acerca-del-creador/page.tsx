@@ -9,7 +9,7 @@ export default function BiografiaPage() {
       <section className="relative min-h-screen w-full flex items-center justify-center md:justify-end px-6 md:px-24 pt-32 md:pt-0">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/static/images/fredy1(2)(1).jpg"
+            src="/static/images/fredy1.jpg"
             alt="Fredy Plata KidPamPum"
             fill
             // MAGIC TRICK: Se Fredy è sulla destra della foto, usa object-right.
