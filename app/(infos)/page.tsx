@@ -120,10 +120,10 @@ export default function InicioPage() {
               <div className="mt-10 p-6 bg-white/10 rounded-2xl border border-white/20 inline-block w-full sm:w-auto">
                 <p className="text-sm text-gray-400 uppercase tracking-widest mb-2">Reserva tu clase o infórmate</p>
                 <a
-                  href="tel:+34600000000"
+                  href="tel:+34633796409"
                   className="text-3xl md:text-4xl font-bold text-green-400 hover:text-green-300 transition-colors block"
                 >
-                  +34 600 000 000
+                  +34 633 79 64 09
                 </a>
                 <p className="text-sm mt-3 text-gray-300">
                   Llámanos o envíanos un mensaje por WhatsApp.
