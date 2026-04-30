@@ -105,7 +105,7 @@ export default function Navbar() {
                             href={item.url}
                             className={cn(
                               "inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 uppercase tracking-wide text-sm font-medium transition-colors !bg-transparent",
-                              isActive ? "text-green-500" : "text-white/90 hover:text-green-500"
+                              isActive ? "text-green-500 hover:text-green-600" : "text-white hover:text-green-500"
                             )}
                           >
                             {item.title}
