@@ -106,7 +106,7 @@ const StudentDashboardData = async () => {
             <Star className="w-7 h-7 fill-current" />
           </div>
           <div className="z-10">
-            <p className="text-sm font-bold text-gray-400 uppercase tracking-wider">Mis Puntos</p>
+            <p className="text-sm font-bold text-gray-400 uppercase tracking-wider">Mis Sonrisas</p>
             <p className="text-3xl font-black text-gray-900">{totalPoints}</p>
           </div>
         </div>

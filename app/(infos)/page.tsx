@@ -10,7 +10,7 @@ export default function InicioPage() {
       <section className="relative min-h-screen w-full flex items-center justify-center md:justify-start px-6 md:px-24 pt-32 md:pt-0">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/static/images/kidpampum1.jpg"
+            src="/static/images/soundproof-room1.jpg"
             alt="Bienvenido a KidPamPum"
             fill
             className="object-cover object-center"
@@ -37,10 +37,10 @@ export default function InicioPage() {
       <section className="relative min-h-screen w-full flex items-center justify-center md:justify-end px-6 md:px-24 py-20 mt-1 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/static/images/games1.jpg"
+            src="/static/images/juegos-mesa2.jpg"
             alt="Metodología KidPamPum"
             fill
-            className="object-cover object-center md:object-right"
+            className="object-cover object-left md:object-right"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/80 to-black/40 md:bg-gradient-to-l md:from-black/90 md:via-black/70 md:to-transparent"></div>
         </div>
@@ -89,7 +89,7 @@ export default function InicioPage() {
       <section className="relative min-h-screen w-full flex items-center justify-center px-4 md:px-24 py-20 mt-1">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/static/images/soundproof-room1.jpg"
+            src="/static/images/piano.jpg"
             alt="Únete a la familia KidPamPum"
             fill
             className="object-cover object-center"

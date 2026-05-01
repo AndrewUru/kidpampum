@@ -144,7 +144,7 @@ export default function MiPerfilPage() {
           </div>
           <span className="text-4xl md:text-5xl font-black text-gray-900">{profile.totalPoints}</span>
           <p className="text-gray-500 font-bold uppercase text-[10px] md:text-xs tracking-widest mt-2">
-            Puntos Totales
+            Sonrisas
           </p>
         </div>
 

@@ -64,7 +64,7 @@ const ProfileContent = async ({ idPromise }: { idPromise: Promise<{ id: string }
           <div className="bg-orange-50 p-5 rounded-3xl border border-orange-100">
             <Star className="w-8 h-8 text-orange-500 fill-orange-500 mx-auto mb-2" />
             <div className="text-2xl font-black text-gray-900">{totalPoints}</div>
-            <div className="text-[10px] font-bold text-orange-400 uppercase tracking-widest">Puntos</div>
+            <div className="text-[10px] font-bold text-orange-400 uppercase tracking-widest">Sonrisas</div>
           </div>
 
           <div className="bg-blue-50 p-5 rounded-3xl border border-blue-100">
