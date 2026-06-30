@@ -48,9 +48,10 @@ export async function updateSession(request: NextRequest) {
   const user = data?.claims;
 
   if (
-    !user &&
+    !user && (
     request.nextUrl.pathname.startsWith("/admin") ||
     request.nextUrl.pathname.startsWith("/estudiante")
+    )
   ) {
     // no user, potentially respond by redirecting the user to the login page
     const url = request.nextUrl.clone();
