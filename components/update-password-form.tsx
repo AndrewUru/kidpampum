@@ -61,7 +61,7 @@ export function UpdatePasswordForm({
         }
 
         // 5. Tutto fatto! Mandiamo lo studente alla sua dashboard
-        router.push("/dashboard");
+        router.push("/estudiante");
       }
 
     } catch (error: unknown) {
