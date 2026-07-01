@@ -1,5 +1,3 @@
-
-import {ThemeSwitcher} from "@/components/theme-switcher";
 import Navbar from "@/components/Navbar";
 
 export default function InfosLayout({children}: {
@@ -9,7 +7,6 @@ export default function InfosLayout({children}: {
     <main>
       <Navbar />
       {children}
-      <ThemeSwitcher />
     </main>
   );
 }
