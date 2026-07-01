@@ -158,6 +158,9 @@ export default function ClasesDeInstrumentoPage() {
               </FadeIn>
             ))}
           </div>
+          <p className="text-gray-400 font-light text-center mt-16 max-w-2xl mx-auto">
+            Con el precio mensual, en el individual estàn incluidas tantas clases cuantos son las semanas del mes. Para las clases en pareja y grupales si cae en un festivo no hay clase y no si recupera ni discuenta.
+          </p>
         </div>
       </section>
 
