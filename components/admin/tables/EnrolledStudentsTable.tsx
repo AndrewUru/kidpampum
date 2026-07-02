@@ -2,7 +2,8 @@
 
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
-import { Search, User, Mail, UserMinus } from 'lucide-react'
+import { Search, Mail } from 'lucide-react'
+import RemoveFromClassButton from '@/components/admin/actions/RemoveFromClassButton'
 
 interface Student {
   id: string
@@ -88,13 +89,7 @@ export default function EnrolledStudentsTable({ initialStudents, classId }: Enro
                 </td>
 
                 <td className="px-6 py-4 text-right">
-                  <button
-                    className="inline-flex items-center gap-1.5 text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg font-medium transition-colors text-sm border border-transparent hover:border-red-200"
-                    title="Quitar alumno de la clase"
-                  >
-                    <UserMinus className="w-4 h-4" />
-                    <span>Quitar</span>
-                  </button>
+                  <RemoveFromClassButton profileId={student.id} classId={classId} />
                 </td>
               </tr>
             ))

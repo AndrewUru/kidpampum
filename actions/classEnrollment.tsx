@@ -46,3 +46,28 @@ export const enrollStudentAction = async (formData: FormData) => {
     return { success: false, error: error.message }
   }
 }
+
+// Rimuove un alunno da un'aula: hard delete della riga di iscrizione nella
+// junction (non è un soft delete, così l'alunno può essere re-iscritto).
+export const removeStudentFromClassAction = async (profileId: string, classroomId: string) => {
+  try {
+    await assertAdmin()
+
+    if (!profileId || !classroomId) {
+      return { success: false, error: 'Datos incompletos.' }
+    }
+
+    const { error } = await supabaseAdmin
+      .from('profiles_classroom')
+      .delete()
+      .eq('profile_id', profileId)
+      .eq('classroom_id', classroomId)
+
+    if (error) throw new Error(error.message)
+
+    revalidatePath(`/admin/clases-grupales/${classroomId}`)
+    return { success: true }
+  } catch (error: any) {
+    return { success: false, error: error.message }
+  }
+}

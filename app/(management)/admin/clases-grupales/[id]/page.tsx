@@ -52,6 +52,7 @@ const ClassDataLoader = async ({ paramsPromise }: { paramsPromise: Promise<{ id:
   const { data: allLessons } = await supabase
     .from('lesson')
     .select('id, title, points, level')
+    .eq("is_active", true)
     .order('created_at', { ascending: false })
 
   const enrolledStudentIds = new Set(enrolledStudents.map((s: any) => s.id))
