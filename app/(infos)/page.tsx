@@ -117,7 +117,7 @@ export default function InicioPage() {
             </FadeIn>
 
             <FadeIn delay={500}>
-              <div className="mt-10 p-6 bg-white/10 rounded-2xl border border-white/20 inline-block w-full sm:w-auto">
+              <div className="p-6 bg-white/10 rounded-2xl border border-white/20 inline-block w-full sm:w-auto">
                 <p className="text-sm text-gray-400 uppercase tracking-widest mb-2">Reserva tu clase o infórmate</p>
                 <a
                   href="tel:+34633796409"
