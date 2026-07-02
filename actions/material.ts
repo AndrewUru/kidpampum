@@ -2,6 +2,7 @@
 
 import { supabaseAdmin } from '@/lib/supabase/admin'
 import { revalidatePath } from 'next/cache'
+import { assertAdmin } from '@/lib/auth-guard'
 
 export const addMaterialAction = async (formData: FormData) => {
   const title = formData.get('title') as string
@@ -11,6 +12,7 @@ export const addMaterialAction = async (formData: FormData) => {
   const level = formData.get('level') as string
 
   try {
+    await assertAdmin()
     const { error } = await supabaseAdmin
       .from('material')
       .insert([{ title, description, url, level, category }])
@@ -26,6 +28,7 @@ export const addMaterialAction = async (formData: FormData) => {
 
 export const archiveMaterialAction = async (materialId: string) => {
   try {
+    await assertAdmin()
     const { error } = await supabaseAdmin
       .from('material')
       .update({ is_active: false })
@@ -48,6 +51,7 @@ export const editMaterialAction = async (materialId: string, formData: FormData)
   const level = formData.get('level') as string
 
   try {
+    await assertAdmin()
     const { error } = await supabaseAdmin
       .from('material')
       .update({ title, description, url, level, category })

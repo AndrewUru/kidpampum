@@ -4,6 +4,7 @@
 import { supabaseAdmin } from '@/lib/supabase/admin'
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
+import { assertAdmin } from '@/lib/auth-guard'
 
 export async function addStudentAction(formData: FormData) {
   const firstName = formData.get('firstName') as string
@@ -13,6 +14,7 @@ export async function addStudentAction(formData: FormData) {
   const password = formData.get('password') as string
 
   try {
+    await assertAdmin()
     // 1. Creiamo l'utente usando l'API Admin (questo NON disconnette il maestro)
     const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
       email: email,
@@ -50,6 +52,7 @@ export async function addStudentAction(formData: FormData) {
 
 export const deleteStudentAction = async (studentId: string) => {
   try {
+    await assertAdmin()
     await supabaseAdmin.auth.admin.deleteUser(studentId)
 
     // Aggiorna la pagina per riflettere l'eliminazione
@@ -63,6 +66,7 @@ export const deleteStudentAction = async (studentId: string) => {
 
 export const removeStudentLessonAction = async (lessonProfileId: string, studentId: string) => {
   try {
+    await assertAdmin()
     const { error } = await supabaseAdmin
       .from('lesson_profiles')
       .delete()
@@ -86,6 +90,7 @@ export async function editStudentAction(id: string, formData: FormData) {
   const birthDate = formData.get('birthDate')
 
   try {
+    await assertAdmin()
     const { error } = await supabase
       .from('profiles')
       .update({

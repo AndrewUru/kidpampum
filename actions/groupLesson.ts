@@ -2,12 +2,14 @@
 
 import { supabaseAdmin } from '@/lib/supabase/admin'
 import { revalidatePath } from 'next/cache'
+import { assertAdmin } from '@/lib/auth-guard'
 
 export const assignGroupLessonAction = async (formData: FormData) => {
   const classroomId = formData.get('classroomId') as string
   const lessonId = formData.get('lessonId') as string
 
   try {
+    await assertAdmin()
     // 1. Otteniamo tutti gli alunni della classe
     const { data: enrolled, error: fetchError } = await supabaseAdmin
       .from('profiles_classroom')

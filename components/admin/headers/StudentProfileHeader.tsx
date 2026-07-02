@@ -7,7 +7,7 @@ interface StudentProfileHeaderProps {
   profileId: string
   studentName: string
   totalPoints: number
-  availableLessons: { id: string, title: string, points: number }[]
+  availableLessons: { id: string, title: string, points: number, level: string }[]
 }
 
 const StudentProfileHeader = ({ profileId, studentName, totalPoints, availableLessons }: StudentProfileHeaderProps) => {

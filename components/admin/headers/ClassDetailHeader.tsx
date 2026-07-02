@@ -9,6 +9,7 @@ interface Lesson {
   id: string
   title: string
   points: number
+  level: string
 }
 
 interface ClassDetailHeaderProps {

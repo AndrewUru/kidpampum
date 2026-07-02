@@ -53,7 +53,7 @@ Always create a fresh server client per request (never hoist to a module-level v
 
 ### Database Schema (key tables)
 
-- `profiles` — user records; `role` is either `'student'` or `'admin'`
+- `profiles` — user records; `role` is either `'student'` or `'teacher'` (the admin/Fredy)
 - `lesson` — individual lessons with `title`, `level`, `points`, `description`, `is_active`
 - `lesson_profiles` — junction: which students completed which lessons
 - `lesson_material` — junction: materials attached to lessons

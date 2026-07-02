@@ -2,6 +2,7 @@
 
 import { supabaseAdmin } from '@/lib/supabase/admin'
 import { revalidatePath } from 'next/cache'
+import { assertAdmin } from '@/lib/auth-guard'
 
 export const addLessonAction = async (formData: FormData) => {
   const title = formData.get('title') as string
@@ -13,6 +14,7 @@ export const addLessonAction = async (formData: FormData) => {
   const materialIds = formData.getAll('materials') as string[]
 
   try {
+    await assertAdmin()
     // 1. Inseriamo la lezione E CHIEDIAMO L'ID INDIETRO (.select('id').single())
     const { data: newLesson, error: lessonError } = await supabaseAdmin
       .from('lesson')
@@ -52,6 +54,7 @@ export const addLessonAction = async (formData: FormData) => {
 
 export const archiveLessonAction = async (lessonId: string) => {
   try {
+    await assertAdmin()
     const { error } = await supabaseAdmin
       .from('lesson')
       .update({ is_active: false })
@@ -76,6 +79,7 @@ export const editLessonAction = async (lessonId: string, formData: FormData) => 
   const materialIds = formData.getAll('materials') as string[]
 
   try {
+    await assertAdmin()
     // 1. Aggiorniamo i dati base della lezione
     const { error: lessonError } = await supabaseAdmin
       .from('lesson')

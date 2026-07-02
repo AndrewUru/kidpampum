@@ -2,6 +2,7 @@
 
 import { supabaseAdmin } from '@/lib/supabase/admin'
 import { revalidatePath } from 'next/cache'
+import { assertAdmin } from '@/lib/auth-guard'
 
 export const enrollStudentAction = async (formData: FormData) => {
   // Ora riceviamo la stringa JSON dal frontend
@@ -13,6 +14,7 @@ export const enrollStudentAction = async (formData: FormData) => {
   }
 
   try {
+    await assertAdmin()
     // Decodifichiamo l'array di ID
     const studentIds: string[] = JSON.parse(studentIdsString)
 
