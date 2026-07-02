@@ -31,7 +31,7 @@ export default function CursosPage() {
     <main className="bg-black min-h-screen text-white selection:bg-green-500 selection:text-white">
 
       {/* HERO */}
-      <section className="relative min-h-[70vh] md:min-h-screen w-full flex items-center justify-center px-6 md:px-24 pt-32 md:pt-0">
+      <section className="relative min-h-[70vh] md:min-h-screen w-full flex items-center justify-center px-6 md:px-24 pt-32 pb-32 md:pt-0 md:pb-0 mb-1">
         <div className="absolute inset-0 z-0">
           <Image
             src="/static/images/kidpampum2.jpg"
@@ -59,6 +59,18 @@ export default function CursosPage() {
 
       {/* GRIGLIA CORSI */}
       <section className="relative w-full px-6 md:px-24 py-24">
+
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/static/images/mesa1.jpg"
+            alt="Bienvenido a KidPamPum"
+            fill
+            className="object-cover object-center"
+            priority
+          />
+          <div className="absolute inset-0 bg-black/80"></div>
+        </div>
+
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
           {COURSES.map((course, i) => (
             <FadeIn key={course.href} delay={150 + i * 150}>
