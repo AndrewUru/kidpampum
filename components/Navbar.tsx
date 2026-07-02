@@ -43,7 +43,7 @@ export default function Navbar() {
                 KidPamPum
               </span>
               <span className="text-[10px] text-gray-200 uppercase tracking-[0.2em] mt-1 leading-none drop-shadow-md">
-                di Fredy Plata
+                de Fredy Plata
               </span>
             </div>
           </Link>
@@ -153,12 +153,14 @@ export default function Navbar() {
                     <div key={item.title} className="flex flex-col mb-2">
                       {item.subItems ? (
                         <div className="py-3 px-4">
-                           <span className={cn(
+                           <Link
+                             href={item.url}
+                             className={cn(
                              "text-xs font-bold uppercase tracking-[0.2em] mb-4 block",
                              isActive ? "text-green-500" : "text-gray-500"
                            )}>
                              {item.title}
-                           </span>
+                           </Link>
                           <div className="flex flex-col gap-1 ml-2 border-l border-white/10 pl-4">
                             {item.subItems.map((subItem) => (
                               <Link

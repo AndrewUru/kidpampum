@@ -4,7 +4,7 @@ import FadeIn from '@/components/FadeIn'
 
 export default function InicioPage() {
   return (
-    <main className="bg-black min-h-screen text-white selection:bg-green-500 selection:text-white pb-20">
+    <main className="bg-black min-h-screen text-white selection:bg-green-500 selection:text-white">
 
       {/* SEZIONE 1: HERO PRESENTAZIONE (Immagine 1) */}
       <section className="relative min-h-screen w-full flex items-center justify-center md:justify-start px-6 md:px-24 pt-32 md:pt-0">

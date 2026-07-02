@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 export default function InfosLayout({children}: {
   children: React.ReactNode;
@@ -7,6 +8,7 @@ export default function InfosLayout({children}: {
     <main>
       <Navbar />
       {children}
+      <Footer />
     </main>
   );
 }

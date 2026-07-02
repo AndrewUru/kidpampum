@@ -28,7 +28,7 @@ const COURSES = [
 
 export default function CursosPage() {
   return (
-    <main className="bg-black min-h-screen text-white selection:bg-green-500 selection:text-white pb-20">
+    <main className="bg-black min-h-screen text-white selection:bg-green-500 selection:text-white">
 
       {/* HERO */}
       <section className="relative min-h-[70vh] md:min-h-screen w-full flex items-center justify-center px-6 md:px-24 pt-32 md:pt-0">
