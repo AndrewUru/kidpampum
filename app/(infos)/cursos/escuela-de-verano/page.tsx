@@ -26,13 +26,13 @@ const MOMENTS = [
 
 export default function EscuelaDeVeranoPage() {
   return (
-    <main className="bg-black min-h-screen text-white selection:bg-green-500 selection:text-white pb-20">
+    <main className="bg-black min-h-screen text-white selection:bg-green-500 selection:text-white">
 
       {/* HERO */}
       <section className="relative min-h-screen w-full flex items-center justify-center md:justify-start px-6 md:px-24 pt-32 md:pt-0">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/static/images/games1.jpg"
+            src="/static/images/mesa2.jpg"
             alt="Escuela de Verano Kid Pam Pum"
             fill
             className="object-cover object-center"
@@ -57,6 +57,18 @@ export default function EscuelaDeVeranoPage() {
 
       {/* I QUATTRO MOMENTI */}
       <section className="relative w-full px-6 md:px-24 py-24 mt-1">
+
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/static/images/materials.jpg"
+            alt="Escuela de Verano Kid Pam Pum"
+            fill
+            className="object-cover object-center"
+            priority
+          />
+          <div className="absolute inset-0 bg-black/60 md:bg-black/65"></div>
+        </div>
+
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <h2 className="text-3xl md:text-5xl font-bold text-white text-center mb-4">
@@ -92,7 +104,7 @@ export default function EscuelaDeVeranoPage() {
       <section className="relative min-h-screen w-full flex items-center justify-center md:justify-end px-6 md:px-24 py-20 mt-1 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/static/images/juegos-mesa1.jpg"
+            src="/static/images/mesa1.jpg"
             alt="Parque Central y Naves Musicales"
             fill
             className="object-cover object-left md:object-right"
@@ -123,6 +135,18 @@ export default function EscuelaDeVeranoPage() {
 
       {/* CTA RESERVA */}
       <section className="relative w-full flex items-center justify-center px-4 md:px-24 py-20 mt-1">
+
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/static/images/games1.jpg"
+            alt="Escuela de Verano Kid Pam Pum"
+            fill
+            className="object-cover object-center"
+            priority
+          />
+          <div className="absolute inset-0 bg-black/60 md:bg-black/60"></div>
+        </div>
+
         <div className="relative z-10 w-full max-w-3xl bg-white/5 border border-white/10 p-8 md:p-14 rounded-3xl backdrop-blur-md shadow-2xl text-center">
           <FadeIn>
             <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">

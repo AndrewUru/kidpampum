@@ -73,7 +73,7 @@ export default function MetodologiaPage() {
             className="object-cover object-center"
             priority
           />
-          <div className="absolute inset-0 bg-black/60 md:bg-black/40"></div>
+          <div className="absolute inset-0 bg-black/60 md:bg-black/65"></div>
         </div>
 
         <div className="relative z-10 w-full max-w-3xl text-center md:text-left mt-10 md:mt-0">

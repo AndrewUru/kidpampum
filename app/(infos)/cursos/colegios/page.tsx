@@ -15,13 +15,13 @@ const SKILLS = [
 
 export default function ColegiosPage() {
   return (
-    <main className="bg-black min-h-screen text-white selection:bg-green-500 selection:text-white pb-20">
+    <main className="bg-black min-h-screen text-white selection:bg-green-500 selection:text-white">
 
       {/* HERO */}
       <section className="relative min-h-screen w-full flex items-center justify-center md:justify-start px-6 md:px-24 pt-32 md:pt-0">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/static/images/soundproof-room1.jpg"
+            src="/static/images/kidpampum3.jpg"
             alt="Kid Pam Pum en los colegios"
             fill
             className="object-cover object-center"
@@ -48,7 +48,7 @@ export default function ColegiosPage() {
       <section className="relative min-h-screen w-full flex items-center justify-center md:justify-end px-6 md:px-24 py-20 mt-1 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/static/images/fredy-vert1.jpg"
+            src="/static/images/fredy4.jpg"
             alt="Actividad en los colegios"
             fill
             className="object-cover object-top md:object-right"

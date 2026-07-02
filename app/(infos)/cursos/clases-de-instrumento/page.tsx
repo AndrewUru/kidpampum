@@ -53,19 +53,19 @@ const MATRICULA = [
 
 export default function ClasesDeInstrumentoPage() {
   return (
-    <main className="bg-black min-h-screen text-white selection:bg-green-500 selection:text-white pb-20">
+    <main className="bg-black min-h-screen text-white selection:bg-green-500 selection:text-white">
 
       {/* HERO */}
       <section className="relative min-h-screen w-full flex items-center justify-center md:justify-start px-6 md:px-24 pt-32 md:pt-0">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/static/images/piano.jpg"
+            src="/static/images/drums.jpg"
             alt="Clases de instrumento Kid Pam Pum"
             fill
             className="object-cover object-center"
             priority
           />
-          <div className="absolute inset-0 bg-black/65 md:bg-black/50"></div>
+          <div className="absolute inset-0 bg-black/65 md:bg-black/65"></div>
         </div>
 
         <div className="relative z-10 w-full max-w-3xl text-center md:text-left mt-10 md:mt-0">
@@ -91,7 +91,7 @@ export default function ClasesDeInstrumentoPage() {
             fill
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-black/85 backdrop-blur-sm"></div>
+          <div className="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto text-center">
@@ -121,44 +121,59 @@ export default function ClasesDeInstrumentoPage() {
 
       {/* MODALITA' E PREZZI */}
       <section className="relative w-full px-6 md:px-24 py-24">
-        <div className="max-w-6xl mx-auto">
+
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/static/images/ukulele1.jpg"
+            alt="Universo Kid Pam Pum"
+            fill
+            className="object-cover object-center"
+            priority
+          />
+          <div className="absolute inset-0 bg-black/80 md:bg-black/85"></div>
+        </div>
+
+        <div className="relative z-10 max-w-6xl mx-auto">
           <FadeIn>
             <h2 className="text-3xl md:text-5xl font-bold text-white text-center mb-4">
               Tres formas de <span className="text-green-500">aprender</span>
             </h2>
           </FadeIn>
           <FadeIn delay={150}>
-            <p className="text-gray-400 font-light text-center mb-16 max-w-2xl mx-auto">
+            <p className="text-gray-400 font-light text-center mb-8 md:mb-16 max-w-2xl mx-auto">
               Elige la experiencia que mejor se adapta a ti y a tu familia.
             </p>
           </FadeIn>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 items-stretch">
             {MODALITIES.map((mod, i) => (
               <FadeIn key={mod.title} delay={200 + i * 120}>
                 <div
-                  className={`h-full rounded-3xl p-8 border backdrop-blur-md flex flex-col transition-all ${
+                  className={`h-full rounded-2xl md:rounded-3xl p-5 md:p-8 border backdrop-blur-md flex flex-col transition-all ${
                     mod.featured
                       ? 'bg-green-500/10 border-green-500/50 md:-translate-y-4 shadow-2xl shadow-green-500/10'
                       : 'bg-white/5 border-white/10'
                   }`}
                 >
                   {mod.featured && (
-                    <span className="self-start text-[10px] uppercase tracking-[0.2em] font-bold text-black bg-green-400 px-3 py-1 rounded-full mb-4">
+                    <span className="self-start text-[10px] uppercase tracking-[0.2em] font-bold text-black bg-green-400 px-3 py-1 rounded-full mb-3 md:mb-4">
                       Más especial
                     </span>
                   )}
-                  <h3 className="text-2xl font-bold text-white mb-2">{mod.title}</h3>
-                  <div className="mb-6">
-                    <span className="text-4xl font-black text-green-400">{mod.price}</span>
-                    <span className="text-sm text-gray-400 ml-2">{mod.unit}</span>
+                  {/* Cabecera: en móvil título y precio en una fila para comparar de un vistazo */}
+                  <div className="flex items-center justify-between gap-3 md:block">
+                    <h3 className="text-xl md:text-2xl font-bold text-white md:mb-2">{mod.title}</h3>
+                    <div className="text-right md:text-left md:mb-6 shrink-0">
+                      <span className="text-3xl md:text-4xl font-black text-green-400">{mod.price}</span>
+                      <span className="block md:inline text-xs md:text-sm text-gray-400 md:ml-2">{mod.unit}</span>
+                    </div>
                   </div>
-                  <p className="text-gray-300 font-light leading-relaxed">{mod.text}</p>
+                  <p className="hidden md:block text-gray-300 font-light leading-relaxed">{mod.text}</p>
                 </div>
               </FadeIn>
             ))}
           </div>
-          <p className="text-gray-400 font-light text-center mt-16 max-w-2xl mx-auto">
+          <p className="text-gray-400 font-light text-center mt-8 md:mt-16 max-w-2xl mx-auto">
             Con el precio mensual, en el individual estàn incluidas tantas clases cuantos son las semanas del mes. Para las clases en pareja y grupales si cae en un festivo no hay clase y no si recupera ni discuenta.
           </p>
         </div>
@@ -230,6 +245,17 @@ export default function ClasesDeInstrumentoPage() {
 
       {/* CTA: ADULTI + RESERVA */}
       <section className="relative w-full flex items-center justify-center px-4 md:px-24 py-20 mt-1">
+
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/static/images/kidpampum3.jpg"
+            alt="Club Musical Kid Pam Pum"
+            fill
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-black/85 backdrop-blur-sm"></div>
+        </div>
+
         <div className="relative z-10 w-full max-w-3xl bg-white/5 border border-white/10 p-8 md:p-14 rounded-3xl backdrop-blur-md shadow-2xl text-center">
           <FadeIn>
             <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
