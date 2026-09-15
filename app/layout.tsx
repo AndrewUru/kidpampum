@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import CookieConsent from "@/components/CookieConsent";
 import "./globals.css";
 
 const defaultUrl = process.env.VERCEL_URL
@@ -9,7 +10,10 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "KidPamPum",
+  title: {
+    default: "KidPamPum",
+    template: "%s | KidPamPum",
+  },
   description: "Bienvenidos a KidPamPum Valencia!",
 };
 
@@ -25,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="es" suppressHydrationWarning>
       <body className={`${geistSans.className} antialiased`}>
         <ThemeProvider
           attribute="class"
@@ -35,6 +39,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <CookieConsent />
         </ThemeProvider>
       </body>
     </html>

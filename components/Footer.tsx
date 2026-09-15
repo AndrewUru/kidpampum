@@ -1,15 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, Phone, MapPin, Github, Instagram } from "lucide-react";
+import ConsentAwareMap from "@/components/ConsentAwareMap";
+import CookiePreferencesButton from "@/components/CookiePreferencesButton";
+import { LEGAL_INFORMATION, LEGAL_PATHS } from "@/constants/legal";
 
 /* ─────────────────────────────────────────────────────────────
    Datos de contacto — edita estos valores con los reales.
    ───────────────────────────────────────────────────────────── */
 const CONTACT = {
-  email: "kidpampum@outlook.com",
-  phone: "+34 633 79 64 09",
-  phoneHref: "+34633796409",
-  address: "Carrer de Gibraltar, 33, L'Eixample, 46004 València, Spagna", // TODO: sustituir por la dirección real
+  email: LEGAL_INFORMATION.email,
+  phone: LEGAL_INFORMATION.phone,
+  phoneHref: LEGAL_INFORMATION.phoneHref,
+  address: LEGAL_INFORMATION.address,
   instagram: "https://instagram.com/kid.pam.pum", // TODO: perfil real de Instagram
   instagramHandle: "@kidpampum",
   github: "https://github.com/mad4x",
@@ -143,21 +146,7 @@ export default function Footer() {
             <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-gray-500 mb-4 md:mb-5">
               Dónde estamos
             </h3>
-            <a
-              href={MAPS_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block rounded-2xl overflow-hidden border border-white/10 shadow-lg hover:border-green-500/40 transition-colors aspect-[16/7] md:aspect-square"
-            >
-              <iframe
-                src={MAPS_EMBED}
-                title="Ubicación de KidPamPum en Google Maps"
-                className="w-full h-full grayscale-[0.2] contrast-110"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                style={{ border: 0, pointerEvents: "none" }}
-              />
-            </a>
+            <ConsentAwareMap embedUrl={MAPS_EMBED} mapsUrl={MAPS_LINK} />
             <p className="text-xs text-gray-500 mt-2">
               Toca el mapa para abrirlo en Google Maps.
             </p>
@@ -165,10 +154,29 @@ export default function Footer() {
         </div>
 
         {/* BARRA INFERIOR */}
-        <div className="mt-10 md:mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mt-10 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-6 md:mt-12 lg:flex-row">
           <p className="text-xs text-gray-500 text-center md:text-left">
             © {YEAR} KidPamPum · Fredy Plata. Todos los derechos reservados.
           </p>
+
+          <nav
+            aria-label="Enlaces legales"
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
+          >
+            <Link href={LEGAL_PATHS.notice} className="text-sm text-gray-300 transition-colors hover:text-green-500">
+              Aviso legal
+            </Link>
+            <Link href={LEGAL_PATHS.terms} className="text-sm text-gray-300 transition-colors hover:text-green-500">
+              Términos
+            </Link>
+            <Link href={LEGAL_PATHS.privacy} className="text-sm text-gray-300 transition-colors hover:text-green-500">
+              Privacidad y menores
+            </Link>
+            <Link href={LEGAL_PATHS.cookies} className="text-sm text-gray-300 transition-colors hover:text-green-500">
+              Cookies
+            </Link>
+            <CookiePreferencesButton />
+          </nav>
 
           <div className="flex items-center gap-4">
             <a

@@ -1,10 +1,27 @@
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { Star, Music, Calendar, BookOpen, Medal, Loader2 } from "lucide-react";
+import { redirect } from "next/navigation";
 
 const ProfileContent = async ({ idPromise }: { idPromise: Promise<{ id: string }> })=> {
   const { id } = await idPromise;
   const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) redirect('/auth/login');
+
+  const { data: viewerProfile } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single();
+
+  if (user.id !== id && viewerProfile?.role !== 'teacher') {
+    redirect('/estudiante');
+  }
 
   // 1. Recupero dati profilo
   const { data: profile } = await supabase
@@ -21,8 +38,9 @@ const ProfileContent = async ({ idPromise }: { idPromise: Promise<{ id: string }
     .select('lesson(points)')
     .eq('profile_id', id);
 
-  const totalPoints = lessonsData?.reduce((acc, curr: any) => {
-    const lessonObj = Array.isArray(curr.lesson) ? curr.lesson[0] : curr.lesson;
+  const totalPoints = lessonsData?.reduce((acc, curr) => {
+    const lesson = curr.lesson as { points?: number } | { points?: number }[] | null;
+    const lessonObj = Array.isArray(lesson) ? lesson[0] : lesson;
     return acc + (lessonObj?.points || 0);
   }, 0) || 0;
 
@@ -86,7 +104,7 @@ const ProfileContent = async ({ idPromise }: { idPromise: Promise<{ id: string }
 }
 
 // 2. LA PAGINA PRINCIPALE (SHELL)
-const PublicProfilePage = ({ params }: { params: Promise<{ id: string }> })=> {
+const ProfilePage = ({ params }: { params: Promise<{ id: string }> })=> {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col items-center py-12 px-4">
       <Suspense fallback={
@@ -102,4 +120,4 @@ const PublicProfilePage = ({ params }: { params: Promise<{ id: string }> })=> {
   );
 }
 
-export default PublicProfilePage
+export default ProfilePage
