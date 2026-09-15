@@ -4,6 +4,7 @@ import { Mail, Phone, MapPin, Github, Instagram } from "lucide-react";
 import ConsentAwareMap from "@/components/ConsentAwareMap";
 import CookiePreferencesButton from "@/components/CookiePreferencesButton";
 import { LEGAL_INFORMATION, LEGAL_PATHS } from "@/constants/legal";
+import { RECRUITMENT_PATHS } from "@/constants/recruitment";
 
 /* ─────────────────────────────────────────────────────────────
    Datos de contacto — edita estos valores con los reales.
@@ -134,6 +135,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href={RECRUITMENT_PATHS.application} className="text-sm text-gray-300 hover:text-green-500 transition-colors">
+                  Trabaja con nosotros
+                </Link>
+              </li>
+              <li>
                 <Link href="/auth/login" className="text-sm text-gray-300 hover:text-green-500 transition-colors">
                   Portal de lecciones
                 </Link>
@@ -171,6 +177,9 @@ export default function Footer() {
             </Link>
             <Link href={LEGAL_PATHS.privacy} className="text-sm text-gray-300 transition-colors hover:text-green-500">
               Privacidad y menores
+            </Link>
+            <Link href={LEGAL_PATHS.candidatePrivacy} className="text-sm text-gray-300 transition-colors hover:text-green-500">
+              Privacidad para candidatos
             </Link>
             <Link href={LEGAL_PATHS.cookies} className="text-sm text-gray-300 transition-colors hover:text-green-500">
               Cookies

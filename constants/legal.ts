@@ -13,5 +13,6 @@ export const LEGAL_PATHS = {
   notice: "/aviso-legal",
   terms: "/terminos-y-condiciones",
   privacy: "/politica-de-privacidad",
+  candidatePrivacy: "/privacidad-candidatos",
   cookies: "/politica-de-cookies",
 } as const;

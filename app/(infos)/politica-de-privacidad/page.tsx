@@ -190,6 +190,14 @@ export default function PrivacidadPage() {
           voluntariamente el enlace, según se explica en la{" "}
           <Link href={LEGAL_PATHS.cookies}>política de cookies</Link>.
         </p>
+        <p>
+          Las candidaturas para incorporarse al equipo se recogen mediante Google
+          Forms y se rigen por una{" "}
+          <Link href={LEGAL_PATHS.candidatePrivacy}>
+            información de privacidad específica para candidatos
+          </Link>
+          .
+        </p>
       </LegalSection>
 
       <LegalSection title="7. Transferencias internacionales">
