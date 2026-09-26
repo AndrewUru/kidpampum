@@ -54,6 +54,12 @@ export function UpdatePasswordForm({
           .update({ must_change_password: false })
           .eq('id', authData.user.id);
 
+        const { data: profile, error: roleError } = await supabase
+          .from('profiles')
+          .select('role')
+          .eq('id', authData.user.id)
+          .single();
+
         if (profileError) {
           console.error("Error updating profile flag:", profileError);
           // Anche se il flag fallisce, la password è cambiata. Per sicurezza mostriamo un errore.
@@ -61,7 +67,16 @@ export function UpdatePasswordForm({
         }
 
         // 5. Tutto fatto! Mandiamo lo studente alla sua dashboard
-        router.push("/estudiante");
+        if (!roleError && profile.role) {
+          if (profile.role == "teacher")
+            router.push("/admin");
+          else if (profile.role == "student")
+            router.push("/estudiante");
+          else {
+            console.error("Role is badly defined", roleError)
+            throw new Error("Hay un problema con tu rol, avisa a tu profe.")
+          }
+        }
       }
 
     } catch (error: unknown) {
