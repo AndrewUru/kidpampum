@@ -10,7 +10,8 @@ export const NAVBAR_ELEMENTS = [
     ]
   },
   { title: "Metodología", url: "/metodologia" },
-  { title: "Acerca del Creador", url: "/acerca-del-creador" }
+  { title: "Acerca del Creador", url: "/acerca-del-creador" },
+  { title: "Trabaja con Nosotros", url: "/trabaja-con-nosotros" },
 ]
 
 export const ADMIN_LINKS = [
