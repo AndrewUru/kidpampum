@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { ArrowRight, Users } from 'lucide-react'
 import FadeIn from '@/components/FadeIn'
+import { RECRUITMENT_PATHS } from '@/constants/recruitment'
 
 export default function InicioPage() {
   return (
@@ -85,7 +87,39 @@ export default function InicioPage() {
         </div>
       </section>
 
-      {/* SEZIONE 3: CONTATTO / CTA (Immagine 3) */}
+      {/* SECCIÓN 3: CONTRATACIÓN */}
+      <section className="border-y border-white/10 bg-neutral-950 px-6 py-16 md:px-24 md:py-20">
+        <FadeIn>
+          <div className="mx-auto flex max-w-7xl flex-col gap-8 rounded-3xl border border-green-500/25 bg-gradient-to-br from-green-500/15 via-white/[0.04] to-transparent p-8 shadow-2xl md:flex-row md:items-center md:justify-between md:p-12">
+            <div className="flex max-w-3xl gap-5">
+              <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-500 text-white sm:flex">
+                <Users aria-hidden="true" className="h-7 w-7" />
+              </div>
+              <div>
+                <p className="text-sm font-bold uppercase tracking-[0.22em] text-green-400">
+                  Estamos ampliando el equipo
+                </p>
+                <h2 className="mt-3 text-3xl font-black text-white md:text-4xl">
+                  Buscamos docentes con ganas de hacer música diferente.
+                </h2>
+                <p className="mt-4 leading-relaxed text-gray-300">
+                  Si disfrutas enseñando, conectando con grupos y convirtiendo el
+                  aprendizaje en una experiencia divertida, queremos conocerte.
+                </p>
+              </div>
+            </div>
+            <Link
+              href={RECRUITMENT_PATHS.application}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-green-500 px-7 py-4 font-bold text-white transition-colors hover:bg-green-600"
+            >
+              Conocer la oportunidad
+              <ArrowRight aria-hidden="true" className="h-5 w-5" />
+            </Link>
+          </div>
+        </FadeIn>
+      </section>
+
+      {/* SEZIONE 4: CONTATTO / CTA (Immagine 3) */}
       <section className="relative min-h-screen w-full flex items-center justify-center px-4 md:px-24 py-20 mt-1">
         <div className="absolute inset-0 z-0">
           <Image

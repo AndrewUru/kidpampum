@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AlertCircle } from "lucide-react"; // Aggiungiamo qualche icona carina!
+import { LEGAL_PATHS } from "@/constants/legal";
 
 export function LoginForm({
                             className,
@@ -148,6 +149,17 @@ export function LoginForm({
               )}
             </Button>
           </form>
+          <p className="mt-6 text-center text-xs leading-relaxed text-gray-500">
+            Consulta los{" "}
+            <Link href={LEGAL_PATHS.terms} className="font-semibold text-indigo-700 hover:underline">
+              términos de uso
+            </Link>{" "}
+            y cómo protegemos los datos de estudiantes menores en nuestra{" "}
+            <Link href={LEGAL_PATHS.privacy} className="font-semibold text-indigo-700 hover:underline">
+              política de privacidad
+            </Link>
+            .
+          </p>
         </div>
       </div>
     </div>

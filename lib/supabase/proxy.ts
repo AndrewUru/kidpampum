@@ -50,7 +50,9 @@ export async function updateSession(request: NextRequest) {
   if (
     !user && (
     request.nextUrl.pathname.startsWith("/admin") ||
-    request.nextUrl.pathname.startsWith("/estudiante")
+    request.nextUrl.pathname.startsWith("/estudiante") ||
+    request.nextUrl.pathname.startsWith("/perfil") ||
+    request.nextUrl.pathname.startsWith("/qr")
     )
   ) {
     // no user, potentially respond by redirecting the user to the login page

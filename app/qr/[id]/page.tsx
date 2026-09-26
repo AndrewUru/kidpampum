@@ -11,31 +11,26 @@ const DispatcherLogic = async ({ params }: { params: Promise<{ id: string }> }) 
   // Recuperiamo l'utente che sta navigando (sessione)
   const { data: { user: currentUser } } = await supabase.auth.getUser();
 
-  if (currentUser) {
-    const { data: viewerProfile } = await supabase
-      .from('profiles')
-      .select('role')
-      .eq('id', currentUser.id)
-      .single();
-
-    // Se chi scansiona è un maestro, lo mandiamo alla gestione dello studente
-    if (viewerProfile?.role === 'teacher') {
-      return redirect(`/admin/estudiantes/${id}`);
-    }
+  if (!currentUser) {
+    return redirect('/auth/login');
   }
 
-  // Se chi scansiona non è un maestro, controlliamo se il QR esiste
-  const { data: qrOwner } = await supabase
+  const { data: viewerProfile } = await supabase
     .from('profiles')
     .select('role')
-    .eq('id', id)
+    .eq('id', currentUser.id)
     .single();
 
-  if (!qrOwner) {
-    return redirect('/');
+  // Se chi scansiona è un maestro, lo mandiamo alla gestione dello studente
+  if (viewerProfile?.role === 'teacher') {
+    return redirect(`/admin/estudiantes/${id}`);
   }
 
-  // Altrimenti, reindirizzamento standard al profilo pubblico
+  // Un estudiante solo puede abrir el QR de su propio perfil.
+  if (currentUser.id !== id) {
+    return redirect('/estudiante');
+  }
+
   return redirect(`/perfil/${id}`);
 }
 

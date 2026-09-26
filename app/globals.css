@@ -66,3 +66,33 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+  .legal-content a {
+    @apply font-semibold text-green-400 underline decoration-green-400/40 underline-offset-4 transition-colors hover:text-green-300;
+  }
+
+  .legal-content ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+
+  .legal-content ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+
+  .legal-content strong {
+    @apply font-semibold text-white;
+  }
+
+  .legal-content table {
+    @apply w-full min-w-[680px] border-collapse text-left text-sm;
+  }
+
+  .legal-content th {
+    @apply border-b border-white/20 bg-white/5 px-4 py-3 font-bold text-white;
+  }
+
+  .legal-content td {
+    @apply border-b border-white/10 px-4 py-4 align-top text-gray-300;
+  }
+}
