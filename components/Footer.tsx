@@ -9,7 +9,7 @@ const CONTACT = {
   email: "kidpampum@outlook.com",
   phone: "+34 633 79 64 09",
   phoneHref: "+34633796409",
-  address: "Carrer de Gibraltar, 33, L'Eixample, 46004 València, Spagna", // TODO: sustituir por la dirección real
+  address: "Carrer de Gibraltar, 31, L'Eixample, 46004 València, Spagna", // TODO: sustituir por la dirección real
   instagram: "https://instagram.com/kid.pam.pum", // TODO: perfil real de Instagram
   instagramHandle: "@kidpampum",
   github: "https://github.com/mad4x",
