@@ -54,17 +54,17 @@ const steps = [
 export default function TrabajaConNosotrosPage() {
   return (
     <main className="min-h-screen bg-neutral-950 text-white selection:bg-green-500 selection:text-white">
-      <section className="relative isolate flex min-h-[82vh] items-end overflow-hidden px-6 pb-16 pt-36 sm:pb-20 md:px-12 lg:px-24">
-        <Image
-          src="/static/images/fredy3.jpg"
-          alt="Fredy tocando instrumentos de percusión en el espacio KidPamPum"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover object-[62%_center]"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-neutral-950 via-neutral-950/75 to-black/25 md:bg-gradient-to-r md:from-neutral-950 md:via-neutral-950/70 md:to-transparent" />
 
+      <section className="relative isolate flex min-h-[82vh] items-end overflow-hidden px-6 pb-16 pt-36 sm:pb-20 md:px-12 lg:px-24">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/static/images/fredy4.jpg"
+            alt="Metodología KidPamPum"
+            fill
+            className="object-cover object-left md:object-right"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/80 to-black/40 md:bg-gradient-to-r md:from-black/90 md:via-black/70 md:to-transparent"></div>
+        </div>
         <div className="mx-auto w-full max-w-7xl">
           <div className="max-w-3xl">
             <FadeIn>
@@ -100,7 +100,16 @@ export default function TrabajaConNosotrosPage() {
         </div>
       </section>
 
-      <section className="px-6 py-20 md:px-12 lg:px-24 lg:py-28">
+      <section className="relative px-6 py-20 md:px-12 lg:px-24 lg:py-28">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/static/images/ukulele1.jpg"
+            alt="Metodología KidPamPum"
+            fill
+            className="object-cover object-left md:object-right"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/80 to-black/40 md:bg-gradient-to-r md:from-black/90 md:via-black/70 md:to-transparent"></div>
+        </div>
         <div className="mx-auto max-w-7xl">
           <FadeIn>
             <div className="max-w-3xl">
@@ -140,7 +149,16 @@ export default function TrabajaConNosotrosPage() {
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-white/[0.025] px-6 py-20 md:px-12 lg:px-24 lg:py-24">
+      <section className="relative border-y border-white/10 bg-white/[0.025] px-6 py-20 md:px-12 lg:px-24 lg:py-24">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/static/images/materials.jpg"
+            alt="Metodología KidPamPum"
+            fill
+            className="object-cover object-left md:object-right"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/80 to-black/40 md:bg-gradient-to-r md:from-black/90 md:via-black/70 md:to-transparent"></div>
+        </div>
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <FadeIn>
             <div>
@@ -207,7 +225,16 @@ export default function TrabajaConNosotrosPage() {
         </div>
       </section>
 
-      <section className="px-6 py-20 md:px-12 lg:px-24 lg:py-28">
+      <section className="relative px-6 py-20 md:px-12 lg:px-24 lg:py-28">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/static/images/juegos-mesa2.jpg"
+            alt="Metodología KidPamPum"
+            fill
+            className="object-cover object-left md:object-right"
+          />
+          <div className="absolute inset-0 bg-black/70"></div>
+        </div>
         <FadeIn>
           <div className="mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-green-500/20 via-neutral-900 to-neutral-950 p-8 text-center shadow-2xl sm:p-14">
             <ShieldCheck aria-hidden="true" className="mx-auto h-10 w-10 text-green-400" />
